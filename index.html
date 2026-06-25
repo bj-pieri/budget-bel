@@ -12,7 +12,6 @@
            1. DESIGN SYSTEM (Inspirado no shadcn/ui)
            ========================================= */
         :root {
-            /* Tema Claro Padrão */
             --background: 0 0% 100%;
             --foreground: 240 10% 3.9%;
             --card: 0 0% 100%;
@@ -34,12 +33,11 @@
             --border: 240 5.9% 90%;
             --input: 240 5.9% 90%;
             --ring: 240 5.9% 10%;
-            --radius: 0.5rem;
             --transition: all 0.2s ease;
+            --radius: 0.5rem;
         }
 
         [data-theme="dark"] {
-            /* Tema Escuro Padrão */
             --background: 240 10% 3.9%;
             --foreground: 0 0% 98%;
             --card: 240 10% 3.9%;
@@ -84,7 +82,7 @@
            2. TYPOGRAPHY & LAYOUT
            ========================================= */
         .container { max-width: 1024px; margin: 0 auto; padding: 2rem 1.5rem; }
-        .header-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2.5rem; padding-bottom: 1.5rem; border-bottom: 1px solid hsl(var(--border)); }
+        .header-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2.5rem; padding-bottom: 1.5rem; border-bottom: 1px solid hsl(var(--border)); flex-wrap: wrap; gap: 1rem;}
         h1 { font-size: 1.5rem; font-weight: 600; letter-spacing: -0.025em; display: flex; align-items: center; gap: 0.5rem; }
         .grid-2 { display: grid; grid-template-columns: 1fr; gap: 1.5rem; margin-bottom: 1.5rem; }
         @media (min-width: 768px) { .grid-2 { grid-template-columns: 1fr 1fr; } }
@@ -100,13 +98,12 @@
         .card-featured { background-color: hsl(var(--secondary) / 0.3); border: 2px solid hsl(var(--primary) / 0.15); }
         
         /* =========================================
-           4. FORMS, INPUTS
+           4. FORMS E INPUTS
            ========================================= */
         .space-y { display: flex; flex-direction: column; gap: 1rem; }
         .space-y-sm { display: flex; flex-direction: column; gap: 0.5rem; }
         label { font-size: 0.875rem; font-weight: 500; line-height: 1; color: hsl(var(--foreground)); }
 
-        /* REMOVENDO SPINNERS NATIVOS */
         input[type="number"]::-webkit-outer-spin-button,
         input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
         input[type="number"] { -moz-appearance: textfield; }
@@ -118,7 +115,6 @@
         .input::placeholder { color: hsl(var(--muted-foreground)); }
         .input:focus-visible { outline: none; border-color: hsl(var(--ring)); box-shadow: 0 0 0 1px hsl(var(--background)), 0 0 0 3px hsl(var(--ring)); }
 
-        /* Input com Sufixo (%) Visual */
         .input-suffix-wrapper { position: relative; display: flex; align-items: center; width: 100%; height: 100%; justify-content: center; }
         .input-suffix-wrapper input { padding-right: 1.5rem; text-align: center; }
         .input-suffix-wrapper .suffix { position: absolute; right: 0.5rem; color: hsl(var(--muted-foreground)); font-size: 0.8rem; pointer-events: none; }
@@ -148,14 +144,8 @@
 
         table { width: 100%; min-width: 900px; table-layout: fixed; border-collapse: collapse; }
         
-        /* Layout Fixo Aprimorado (7 Colunas) - Centralizado */
-        th:nth-child(1) { width: 27%; } /* Produto */
-        th:nth-child(2) { width: 12%; } /* Qtd */
-        th:nth-child(3) { width: 15%; } /* Preço Orig. */
-        th:nth-child(4) { width: 15%; } /* Ajuste (%) */
-        th:nth-child(5) { width: 13%; } /* Preço Novo */
-        th:nth-child(6) { width: 13%; } /* Subtotal */
-        th:nth-child(7) { width:  5%; } /* Ações */
+        th:nth-child(1) { width: 27%; } th:nth-child(2) { width: 12%; } th:nth-child(3) { width: 15%; } 
+        th:nth-child(4) { width: 15%; } th:nth-child(5) { width: 13%; } th:nth-child(6) { width: 13%; } th:nth-child(7) { width:  5%; }
 
         th { height: 3rem; padding: 0 0.5rem; text-align: center; vertical-align: middle; font-weight: 500; color: hsl(var(--muted-foreground)); border-bottom: 1px solid hsl(var(--border)); font-size: 0.875rem; }
         td { padding: 0.5rem; vertical-align: middle; border-bottom: 1px solid hsl(var(--border)); word-wrap: break-word; text-align: center; }
@@ -165,61 +155,116 @@
         .price-up { color: hsl(var(--destructive)); font-weight: 600; }
         .price-down { color: hsl(var(--success)); font-weight: 600; }
         
-        /* Ajuste do Empty State e Ícone da Carteira */
-        .empty-state { 
-            display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.75rem;
-            text-align: center; padding: 4rem 1rem; color: hsl(var(--muted-foreground)); font-size: 0.875rem; 
-        }
+        .empty-state { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.75rem; text-align: center; padding: 4rem 1rem; color: hsl(var(--muted-foreground)); font-size: 0.875rem; }
         .empty-state .icon { width: 3.5rem; height: 3.5rem; opacity: 0.4; }
 
-        /* Estilos de Células de Planilha (Clean UI) */
-        .cell-input {
-            width: 100%; height: 2.25rem; background-color: transparent; border: 1px solid transparent;
-            border-radius: calc(var(--radius) - 2px); padding: 0 0.5rem; font-size: 0.875rem;
-            color: hsl(var(--foreground)); text-align: center; transition: all 0.2s; font-variant-numeric: tabular-nums;
-        }
+        .cell-input { width: 100%; height: 2.25rem; background-color: transparent; border: 1px solid transparent; border-radius: calc(var(--radius) - 2px); padding: 0 0.5rem; font-size: 0.875rem; color: hsl(var(--foreground)); text-align: center; transition: all 0.2s; font-variant-numeric: tabular-nums; }
         .cell-input:hover { background-color: hsl(var(--muted) / 0.4); border-color: hsl(var(--border) / 0.5); }
         .cell-input:focus-visible { outline: none; background-color: hsl(var(--background)); border-color: hsl(var(--ring)); box-shadow: 0 0 0 2px hsl(var(--ring) / 0.15); }
         
-        .cell-stepper {
-            display: inline-flex; align-items: center; justify-content: center; background-color: transparent;
-            border: 1px solid transparent; border-radius: calc(var(--radius) - 2px); height: 2.25rem; transition: all 0.2s;
-        }
+        .cell-stepper { display: inline-flex; align-items: center; justify-content: center; background-color: transparent; border: 1px solid transparent; border-radius: calc(var(--radius) - 2px); height: 2.25rem; transition: all 0.2s; }
         .cell-stepper:hover { background-color: hsl(var(--muted) / 0.3); border-color: hsl(var(--border) / 0.5); }
         .cell-stepper:focus-within { background-color: hsl(var(--background)); border-color: hsl(var(--ring)); box-shadow: 0 0 0 2px hsl(var(--ring) / 0.15); }
         .cell-stepper .stepper-btn { background: transparent; border: none; color: hsl(var(--muted-foreground)); width: 1.5rem; height: 100%; cursor: pointer; font-weight: 600; transition: color 0.2s; display: flex; align-items: center; justify-content: center; }
         .cell-stepper .stepper-btn:hover { color: hsl(var(--foreground)); }
         .cell-stepper .cell-input { border: none !important; background: transparent !important; box-shadow: none !important; padding: 0; }
-        input.price-up { color: hsl(var(--destructive)) !important; }
-        input.price-down { color: hsl(var(--success)) !important; }
 
-        /* BACKDROP PARA MODAL */
-        .backdrop { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: hsl(var(--background) / 0.8); backdrop-filter: blur(4px); z-index: 40; opacity: 0; pointer-events: none; transition: var(--transition); }
-        .backdrop.show { opacity: 1; pointer-events: auto; }
+        /* BACKDROP PARA MODAL GERAL */
+        .backdrop { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: hsl(var(--background) / 0.8); backdrop-filter: blur(4px); z-index: 40; display: none; align-items: center; justify-content: center; transition: var(--transition); opacity: 0; pointer-events: none;}
+        .backdrop.show { display: flex; opacity: 1; pointer-events: auto; }
 
-        /* CLASSE MODAL */
+        /* MODAL LIST EXPAND */
         .card.expanded-modal { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 95vw; max-width: 1200px; height: 90vh; z-index: 50; display: flex; flex-direction: column; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25); margin-bottom: 0 !important; }
         .card.expanded-modal .card-content { display: flex; flex-direction: column; overflow: hidden; padding-bottom: 0; }
         .card.expanded-modal .table-container { max-height: none; flex-grow: 1; margin-bottom: 1.5rem; }
 
         /* =========================================
-           7. COMPONENTES EXTRAS
+           7. COMPONENTES EXTRAS E DIFF MODE
            ========================================= */
-        .flex-row { display: flex; gap: 0.5rem; align-items: center; }
+        .flex-row { display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; }
         .output-box { width: 100%; height: 160px; padding: 0.75rem; background-color: transparent; border: 1px solid hsl(var(--input)); border-radius: calc(var(--radius) - 2px); color: hsl(var(--foreground)); resize: vertical; font-family: 'Inter', monospace; font-size: 0.875rem; transition: border-color var(--transition); }
         .output-box:focus-visible { outline: none; border-color: hsl(var(--ring)); box-shadow: 0 0 0 1px hsl(var(--background)), 0 0 0 3px hsl(var(--ring)); }
         .total-row { display: flex; justify-content: space-between; align-items: center; font-size: 1rem; padding: 0.5rem 0; }
         .total-row.highlight { font-size: 1.5rem; font-weight: 700; border-top: 1px solid hsl(var(--border)); padding-top: 1rem; margin-top: 0.5rem; }
 
+        /* ESTILOS ESPECÍFICOS DO COMPARADOR (DIFF) */
+        #diffModalCard { width: 98vw; max-width: 1400px; height: 90vh; }
+        .diff-column { flex: 1; display: flex; flex-direction: column; overflow: hidden; background: hsl(var(--card)); border: 1px solid hsl(var(--border)); border-radius: var(--radius); }
+        .diff-col-header { padding: 1rem; background: hsl(var(--secondary) / 0.5); border-bottom: 1px solid hsl(var(--border)); display: flex; justify-content: space-between; align-items: center;}
+        .diff-list-container { flex: 1; overflow-y: auto; padding: 1rem; display: flex; flex-direction: column; gap: 0.5rem; }
+        
+        .diff-row { 
+            display: flex; align-items: center; justify-content: space-between; padding: 0.75rem 1rem; 
+            border: 1px solid hsl(var(--border)); border-radius: var(--radius); background: hsl(var(--card)); 
+            cursor: grab; transition: all 0.2s; font-size: 0.875rem; height: 3.5rem;
+        }
+        .diff-row:active { cursor: grabbing; }
+        .diff-row.drag-over { border-top: 3px solid hsl(var(--primary)); margin-top: 2px; }
+        .diff-row.dragging { opacity: 0.4; background: hsl(var(--accent)); }
+        
+        /* Cores do Diff */
+        .diff-row.match { border-left: 4px solid hsl(var(--muted-foreground) / 0.5); opacity: 0.8; }
+        .diff-row.added { background: hsl(var(--success) / 0.1); border-color: hsl(var(--success) / 0.3); border-left: 4px solid hsl(var(--success)); }
+        .diff-row.removed { background: hsl(var(--destructive) / 0.1); border-color: hsl(var(--destructive) / 0.3); border-left: 4px solid hsl(var(--destructive)); text-decoration: line-through; opacity: 0.7;}
+        .diff-row.modified { background: rgba(234, 179, 8, 0.1); border-color: rgba(234, 179, 8, 0.3); border-left: 4px solid rgb(234, 179, 8); }
+        .diff-row.empty-slot { background: repeating-linear-gradient(45deg, transparent, transparent 10px, hsl(var(--muted) / 0.3) 10px, hsl(var(--muted) / 0.3) 20px); border: 1px dashed hsl(var(--border)); border-left: 4px solid transparent; opacity: 0.6; }
+
         .toast { position: fixed; bottom: 2rem; right: 2rem; background-color: hsl(var(--background)); color: hsl(var(--foreground)); border: 1px solid hsl(var(--border)); padding: 1rem 1.5rem; border-radius: var(--radius); display: flex; align-items: center; gap: 0.75rem; font-size: 0.875rem; font-weight: 500; transform: translateY(100px); opacity: 0; pointer-events: none; transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1); z-index: 100; box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1); }
         .toast.show { transform: translateY(0); opacity: 1; }
         .toast svg { color: hsl(var(--success)); }
-        .icon { width: 1.1rem; height: 1.1rem; stroke-width: 2; }
+        .icon { width: 1.1rem; height: 1.1rem; stroke-width: 2; flex-shrink: 0; }
     </style>
 </head>
 <body>
 
-    <div id="backdrop" class="backdrop"></div>
+    <!-- Backdrops para os Modais -->
+    <div id="backdropList" class="backdrop"></div>
+    <div id="backdropDiff" class="backdrop">
+        <!-- MODAL DO COMPARADOR (DIFF) -->
+        <div class="card" id="diffModalCard">
+            <div class="card-header" style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid hsl(var(--border)); padding-bottom: 1.5rem;">
+                <div>
+                    <h2 class="card-title">Comparador Visual de Orçamentos</h2>
+                    <p class="card-description">Arraste os itens (Drag & Drop) em qualquer coluna para alinhar as linhas correspondentes e ver o que mudou.</p>
+                </div>
+                <button class="btn btn-outline" id="btnCloseDiff">
+                    <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+                    Fechar
+                </button>
+            </div>
+            <div class="card-content" style="display: flex; gap: 1rem; padding-top: 1rem; overflow: hidden; background: hsl(var(--muted)/0.2);">
+                
+                <!-- Coluna A (Snapshot Base) -->
+                <div class="diff-column">
+                    <div class="diff-col-header">
+                        <h3 style="font-weight: 600; display:flex; align-items:center; gap:0.5rem;">
+                            <svg class="icon" style="color: hsl(var(--muted-foreground));" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+                            Orçamento Base (A)
+                        </h3>
+                        <span id="diffTotalA" style="font-weight: 700; font-variant-numeric: tabular-nums;">R$ 0,00</span>
+                    </div>
+                    <div id="diffListA" class="diff-list-container">
+                        <!-- Itens do Diff A -->
+                    </div>
+                </div>
+
+                <!-- Coluna B (Atual/Editado) -->
+                <div class="diff-column">
+                    <div class="diff-col-header">
+                        <h3 style="font-weight: 600; display:flex; align-items:center; gap:0.5rem;">
+                            <svg class="icon" style="color: hsl(var(--primary));" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+                            Orçamento Atual (B)
+                        </h3>
+                        <span id="diffTotalB" style="font-weight: 700; font-variant-numeric: tabular-nums;">R$ 0,00</span>
+                    </div>
+                    <div id="diffListB" class="diff-list-container">
+                        <!-- Itens do Diff B -->
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
 
     <div class="container">
         <!-- Cabeçalho -->
@@ -229,6 +274,20 @@
                 Orçamentos
             </h1>
             <div class="flex-row">
+                <!-- Salvar Base para Diff -->
+                <button class="btn btn-outline btn-sm" id="btnSaveSnapshot" title="Salvar dados atuais como Base (A) para comparar depois" style="color: hsl(var(--primary)); border-color: hsl(var(--primary) / 0.4);">
+                    <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+                    Salvar P/ Comparar (A)
+                </button>
+
+                <!-- Abrir Comparador -->
+                <button class="btn btn-secondary btn-sm" id="btnOpenDiff" title="Comparar orçamento Base (A) com o Atual (B)">
+                    <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M16 3h5v5"/><path d="M8 3H3v5"/><path d="M12 22v-8"/><path d="M5.5 8.5 12 15l6.5-6.5"/></svg>
+                    Comparar (Diff)
+                </button>
+
+                <div style="width: 1px; height: 20px; background: hsl(var(--border)); margin: 0 0.5rem;"></div>
+
                 <!-- Botão de Limpar Tudo -->
                 <button class="btn btn-outline btn-sm" id="btnClearAll" title="Zerar todos os dados do orçamento" style="color: hsl(var(--destructive)); border-color: hsl(var(--destructive) / 0.3);">
                     <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
@@ -244,59 +303,38 @@
         </header>
 
         <!-- Seção de Entrada de Dados -->
-        <div class="grid-2">
-            <!-- Colar Texto do Orçamento -->
-            <div class="card">
-                <div class="card-header">
-                    <h2 class="card-title">Importar Dados</h2>
-                    <p class="card-description">Cole o <strong>texto do orçamento</strong> abaixo para extrair os produtos.</p>
-                </div>
-                <div class="card-content space-y">
-                    <div class="space-y-sm">
-                        <textarea id="pasteArea" class="input" style="height: 6rem; resize: vertical;" placeholder="Cole o conteúdo do orçamento aqui..."></textarea>
-                    </div>
-                    
-                    <button class="btn btn-secondary" id="btnExtractText" style="width: 100%; margin-top: 0.5rem;" title="Extrair texto colado">
-                        <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M17 21H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2Z"/><path d="M9 9h1"/><path d="M9 13h6"/><path d="M9 17h6"/></svg>
-                        Extrair Produtos
-                    </button>
-                </div>
+        <div class="card" style="margin-bottom: 1.5rem;">
+            <div class="card-header">
+                <h2 class="card-title">Adicionar Produto</h2>
+                <p class="card-description">Insira os itens do orçamento manualmente na lista atual (B).</p>
             </div>
-
-            <!-- Inserção Manual -->
-            <div class="card">
-                <div class="card-header">
-                    <h2 class="card-title">Adicionar Produto</h2>
-                    <p class="card-description">Insira os itens do orçamento manualmente.</p>
+            <div class="card-content space-y">
+                <div class="space-y-sm">
+                    <label for="productName">Nome do Produto</label>
+                    <input type="text" id="productName" class="input" placeholder="Ex: Cimento Portland 50kg">
                 </div>
-                <div class="card-content space-y">
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
                     <div class="space-y-sm">
-                        <label for="productName">Nome do Produto</label>
-                        <input type="text" id="productName" class="input" placeholder="Ex: Cimento Portland 50kg">
+                        <label for="productQuantity">Quantidade</label>
+                        <input type="number" id="productQuantity" class="input" placeholder="1" value="1" min="1">
                     </div>
-                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
-                        <div class="space-y-sm">
-                            <label for="productQuantity">Quantidade</label>
-                            <input type="number" id="productQuantity" class="input" placeholder="1" value="1" min="1">
-                        </div>
-                        <div class="space-y-sm">
-                            <label for="productPrice">Preço Unitário (R$)</label>
-                            <input type="number" id="productPrice" class="input no-spin" placeholder="0.00" step="0.01" min="0">
-                        </div>
+                    <div class="space-y-sm">
+                        <label for="productPrice">Preço Unitário (R$)</label>
+                        <input type="number" id="productPrice" class="input no-spin" placeholder="0.00" step="0.01" min="0">
                     </div>
-                    <button class="btn btn-secondary" id="btnAddProduct" style="margin-top: 0.5rem;">
-                        <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
-                        Adicionar à lista
-                    </button>
                 </div>
+                <button class="btn btn-secondary" id="btnAddProduct" style="margin-top: 0.5rem;">
+                    <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+                    Adicionar à lista atual
+                </button>
             </div>
         </div>
 
-        <!-- Tabela de Produtos (Pode virar Modal) -->
+        <!-- Tabela de Produtos (Pode virar Modal Expandido) -->
         <div class="card" id="listCard" style="margin-bottom: 1.5rem;">
             <div class="card-header" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
                 <div>
-                    <h2 class="card-title">Lista de Itens</h2>
+                    <h2 class="card-title">Lista Atual (Orçamento B)</h2>
                     <p class="card-description">Altere a % de ajuste ou diretamente o Preço Novo.</p>
                 </div>
                 
@@ -346,7 +384,7 @@
             <!-- Painel de Totais (Destaque) -->
             <div class="card card-featured">
                 <div class="card-header">
-                    <h2 class="card-title">Resumo Financeiro</h2>
+                    <h2 class="card-title">Resumo Financeiro (Atual)</h2>
                 </div>
                 <div class="card-content" style="display: flex; flex-direction: column; justify-content: center;">
                     <div class="total-row">
@@ -370,7 +408,7 @@
                     <textarea id="outputArea" class="output-box" readonly placeholder="Os dados formatados aparecerão aqui..."></textarea>
                     <button class="btn btn-primary" id="btnCopy">
                         <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
-                        Copiar Relatório
+                        Copiar Relatório Atual
                     </button>
                 </div>
             </div>
@@ -390,8 +428,9 @@
         // --- Tema (Gerenciamento) ---
         const themes = ['light', 'dark'];
 
-        // --- Estado ---
-        let products = [];
+        // --- Estado Central ---
+        let snapshotA = []; // Orçamento Base
+        let products = [];  // Orçamento Atual (B)
         let nextId = 1;
 
         // --- DOM Elements ---
@@ -399,8 +438,6 @@
             themeToggle: document.getElementById('btnThemeToggle'),
             iconSun: document.getElementById('icon-sun'),
             iconMoon: document.getElementById('icon-moon'),
-            pasteArea: document.getElementById('pasteArea'),
-            btnExtractText: document.getElementById('btnExtractText'),
             productName: document.getElementById('productName'),
             productQuantity: document.getElementById('productQuantity'),
             productPrice: document.getElementById('productPrice'),
@@ -409,11 +446,22 @@
             btnApplyGlobal: document.getElementById('btnApplyGlobal'),
             btnClearAll: document.getElementById('btnClearAll'),
             
+            // Diff Modal
+            btnSaveSnapshot: document.getElementById('btnSaveSnapshot'),
+            btnOpenDiff: document.getElementById('btnOpenDiff'),
+            btnCloseDiff: document.getElementById('btnCloseDiff'),
+            backdropDiff: document.getElementById('backdropDiff'),
+            diffListA: document.getElementById('diffListA'),
+            diffListB: document.getElementById('diffListB'),
+            diffTotalA: document.getElementById('diffTotalA'),
+            diffTotalB: document.getElementById('diffTotalB'),
+
+            // List Expand
             listCard: document.getElementById('listCard'),
             btnToggleExpand: document.getElementById('btnToggleExpand'),
             iconExpand: document.getElementById('icon-expand'),
             iconCollapse: document.getElementById('icon-collapse'),
-            backdrop: document.getElementById('backdrop'),
+            backdropList: document.getElementById('backdropList'),
 
             tableBody: document.getElementById('tableBody'),
             emptyState: document.getElementById('emptyState'),
@@ -427,10 +475,6 @@
         // --- Formatters ---
         const formatCurrency = (value) => {
             return new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(value);
-        };
-        const parseCurrencyToFloat = (str) => {
-            if(!str) return 0;
-            return parseFloat(str.toString().replace(/[^\d,-]/g, '').replace(',', '.'));
         };
 
         // --- Business Logic ---
@@ -479,7 +523,6 @@
                     product.percentApplied = 0;
                 }
             }
-
             updateUI();
         };
 
@@ -517,12 +560,10 @@
 
         const renderTable = () => {
             dom.tableBody.innerHTML = '';
-            
             if (products.length === 0) {
                 dom.emptyState.style.display = 'flex';
                 return;
             }
-
             dom.emptyState.style.display = 'none';
 
             products.forEach(product => {
@@ -534,10 +575,7 @@
                 const subtotal = product.currentPrice * product.quantity;
 
                 tr.innerHTML = `
-                    <td>
-                        <input type="text" class="cell-input" style="font-weight: 500;" 
-                               value="${product.name}" onchange="updateProductField(${product.id}, 'name', this.value)">
-                    </td>
+                    <td><input type="text" class="cell-input" style="font-weight: 500;" value="${product.name}" onchange="updateProductField(${product.id}, 'name', this.value)"></td>
                     <td>
                         <div class="cell-stepper">
                             <button class="stepper-btn" onclick="updateQtdStepper(${product.id}, -1)">-</button>
@@ -548,9 +586,7 @@
                     <td>
                         <div class="cell-stepper" style="padding: 0 0.25rem;">
                             <span style="color: hsl(var(--muted-foreground)); font-size: 0.75rem;">R$</span>
-                            <input type="number" class="cell-input no-spin" style="width: 4rem; text-align: right; padding-right: 0.25rem;" 
-                                   value="${product.originalPrice.toFixed(2)}" step="0.01" min="0"
-                                   onchange="updateProductField(${product.id}, 'originalPrice', this.value)">
+                            <input type="number" class="cell-input no-spin" style="width: 4rem; text-align: right; padding-right: 0.25rem;" value="${product.originalPrice.toFixed(2)}" step="0.01" min="0" onchange="updateProductField(${product.id}, 'originalPrice', this.value)">
                         </div>
                     </td>
                     <td>
@@ -566,14 +602,10 @@
                     <td>
                         <div class="cell-stepper" style="padding: 0 0.25rem;">
                             <span style="color: hsl(var(--muted-foreground)); font-size: 0.75rem;">R$</span>
-                            <input type="number" class="cell-input no-spin ${priceClass}" style="width: 4.5rem; text-align: right; padding-right: 0.25rem; font-weight: 600;" 
-                                   value="${product.currentPrice.toFixed(2)}" step="0.01" min="0"
-                                   onchange="updateProductField(${product.id}, 'currentPrice', this.value)">
+                            <input type="number" class="cell-input no-spin ${priceClass}" style="width: 4.5rem; text-align: right; padding-right: 0.25rem; font-weight: 600;" value="${product.currentPrice.toFixed(2)}" step="0.01" min="0" onchange="updateProductField(${product.id}, 'currentPrice', this.value)">
                         </div>
                     </td>
-                    <td class="${priceClass}" style="font-weight: 500;">
-                        ${formatCurrency(subtotal)}
-                    </td>
+                    <td class="${priceClass}" style="font-weight: 500;">${formatCurrency(subtotal)}</td>
                     <td>
                         <button class="btn btn-outline btn-sm" style="color: hsl(var(--destructive)); border-color: transparent; padding:0 0.5rem;" onclick="removeProduct(${product.id})" title="Remover">
                             <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
@@ -592,10 +624,7 @@
         };
 
         const generateOutput = () => {
-            if (products.length === 0) {
-                dom.outputArea.value = '';
-                return;
-            }
+            if (products.length === 0) { dom.outputArea.value = ''; return; }
             let text = '📄 *RELATÓRIO DE ORÇAMENTO*\n\n';
             products.forEach(p => { 
                 const subtotal = p.currentPrice * p.quantity;
@@ -606,20 +635,171 @@
             dom.outputArea.value = text;
         };
 
+        // --- SISTEMA DE COMPARAÇÃO (DIFF & DRAG'N'DROP) ---
+
+        dom.btnSaveSnapshot.addEventListener('click', () => {
+            // Clona o estado atual profundamente para a lista A
+            snapshotA = JSON.parse(JSON.stringify(products));
+            showToast("Orçamento atual salvo como Base (A). Você pode alterar a lista para comparar.");
+        });
+
+        dom.btnOpenDiff.addEventListener('click', () => {
+            if(snapshotA.length === 0 && products.length === 0) {
+                alert("Ambas as listas estão vazias. Adicione itens e salve uma Base (A) primeiro.");
+                return;
+            }
+            dom.backdropDiff.classList.add('show');
+            document.body.style.overflow = 'hidden';
+            renderDiff();
+        });
+
+        dom.btnCloseDiff.addEventListener('click', () => {
+            dom.backdropDiff.classList.remove('show');
+            document.body.style.overflow = '';
+        });
+
+        const renderDiff = () => {
+            dom.diffListA.innerHTML = '';
+            dom.diffListB.innerHTML = '';
+            
+            const maxLen = Math.max(snapshotA.length, products.length);
+            let tA = 0; let tB = 0;
+            
+            for(let i = 0; i < maxLen; i++) {
+                const itemA = snapshotA[i];
+                const itemB = products[i];
+                
+                let stateA = 'removed';
+                let stateB = 'added';
+                
+                if (itemA && itemB) {
+                    if (itemA.name === itemB.name && itemA.currentPrice === itemB.currentPrice && itemA.quantity === itemB.quantity) {
+                        stateA = 'match'; stateB = 'match';
+                    } else if (itemA.name === itemB.name) {
+                        // Nomes iguais, mas preço ou quantidade diferem
+                        stateA = 'modified'; stateB = 'modified';
+                    } else {
+                        // Nomes diferentes (desalinhado na mesma linha)
+                        stateA = 'removed'; stateB = 'added';
+                    }
+                } else if (itemA && !itemB) {
+                    stateA = 'removed'; stateB = 'empty-slot';
+                } else if (!itemA && itemB) {
+                    stateA = 'empty-slot'; stateB = 'added';
+                }
+                
+                if (itemA) tA += (itemA.currentPrice * itemA.quantity);
+                if (itemB) tB += (itemB.currentPrice * itemB.quantity);
+
+                // Render Left (A)
+                if (itemA) dom.diffListA.appendChild(createDiffRow(itemA, i, 'A', stateA));
+                else dom.diffListA.appendChild(createEmptyDiffRow(i, 'A'));
+                
+                // Render Right (B)
+                if (itemB) dom.diffListB.appendChild(createDiffRow(itemB, i, 'B', stateB));
+                else dom.diffListB.appendChild(createEmptyDiffRow(i, 'B'));
+            }
+
+            dom.diffTotalA.textContent = formatCurrency(tA);
+            dom.diffTotalB.textContent = formatCurrency(tB);
+        };
+
+        const createDiffRow = (item, index, listType, stateClass) => {
+            const div = document.createElement('div');
+            div.className = `diff-row ${stateClass}`;
+            div.draggable = true;
+            
+            const subtotal = item.currentPrice * item.quantity;
+            let iconState = '';
+            if(stateClass === 'match') iconState = `<svg class="icon" style="color:var(--muted-foreground)" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20 6 9 17l-5-5"/></svg>`;
+            else if(stateClass === 'modified') iconState = `<svg class="icon" style="color:rgb(234, 179, 8)" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>`;
+            else if(stateClass === 'added') iconState = `<svg class="icon" style="color:var(--success)" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 12h14"/><path d="M12 5v14"/></svg>`;
+            else if(stateClass === 'removed') iconState = `<svg class="icon" style="color:var(--destructive)" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 12h14"/></svg>`;
+
+            div.innerHTML = `
+                <div style="display:flex; align-items:center; gap:0.75rem; width:100%; overflow:hidden;">
+                    <svg class="icon" style="cursor:grab; opacity:0.3; flex-shrink:0;" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="9" cy="12" r="1"/><circle cx="9" cy="5" r="1"/><circle cx="9" cy="19" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="15" cy="5" r="1"/><circle cx="15" cy="19" r="1"/></svg>
+                    ${iconState}
+                    <div style="flex:1; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">
+                        <span style="opacity:0.7; margin-right:0.25rem;">${item.quantity}x</span> ${item.name}
+                    </div>
+                    <div style="font-variant-numeric:tabular-nums; font-weight:600; flex-shrink:0;">
+                        ${formatCurrency(subtotal)}
+                    </div>
+                </div>
+            `;
+
+            // Configurando Drag and Drop (Arrastar para reordenar no visualizador)
+            div.addEventListener('dragstart', e => {
+                e.dataTransfer.setData('text/plain', index);
+                e.dataTransfer.setData('listType', listType);
+                e.dataTransfer.effectAllowed = 'move';
+                setTimeout(() => div.classList.add('dragging'), 0);
+            });
+            div.addEventListener('dragend', () => div.classList.remove('dragging'));
+            div.addEventListener('dragover', e => {
+                e.preventDefault();
+                div.classList.add('drag-over');
+            });
+            div.addEventListener('dragleave', () => div.classList.remove('drag-over'));
+            div.addEventListener('drop', e => {
+                e.preventDefault();
+                div.classList.remove('drag-over');
+                handleDiffDrop(e, index, listType);
+            });
+
+            return div;
+        };
+
+        const createEmptyDiffRow = (index, listType) => {
+            const div = document.createElement('div');
+            div.className = `diff-row empty-slot`;
+            div.innerHTML = `<div style="text-align:center; width:100%; font-size:0.75rem;">(Vazio) Arraste um item para cá</div>`;
+            
+            div.addEventListener('dragover', e => { e.preventDefault(); div.classList.add('drag-over'); });
+            div.addEventListener('dragleave', () => div.classList.remove('drag-over'));
+            div.addEventListener('drop', e => {
+                e.preventDefault();
+                div.classList.remove('drag-over');
+                handleDiffDrop(e, index, listType);
+            });
+            return div;
+        };
+
+        const handleDiffDrop = (e, targetIndex, targetListType) => {
+            const sourceIndex = parseInt(e.dataTransfer.getData('text/plain'));
+            const sourceListType = e.dataTransfer.getData('listType');
+
+            // Só permite reordenar itens dentro da MESMA coluna
+            if (sourceListType === targetListType && sourceIndex !== targetIndex) {
+                const list = sourceListType === 'A' ? snapshotA : products;
+                
+                // Extrai o item de onde ele estava
+                const movedItem = list.splice(sourceIndex, 1)[0];
+                
+                // Se estiver arrastando para um slot vazio lá embaixo (maior que o array atual)
+                if(targetIndex >= list.length) list.push(movedItem);
+                // Inserindo na nova posição
+                else list.splice(targetIndex, 0, movedItem);
+                
+                renderDiff();
+                if(sourceListType === 'B') updateUI(); // Mantém o orçamento real atualizado
+            }
+        };
+
         // --- Eventos da Lista e Modal (Expandir/Lupa) ---
-        let isExpanded = false;
-        
+        let isListExpanded = false;
         const toggleExpandModal = () => {
-            isExpanded = !isExpanded;
-            if (isExpanded) {
+            isListExpanded = !isListExpanded;
+            if (isListExpanded) {
                 dom.listCard.classList.add('expanded-modal');
-                dom.backdrop.classList.add('show');
+                dom.backdropList.classList.add('show');
                 dom.iconExpand.style.display = 'none';
                 dom.iconCollapse.style.display = 'block';
                 document.body.style.overflow = 'hidden'; 
             } else {
                 dom.listCard.classList.remove('expanded-modal');
-                dom.backdrop.classList.remove('show');
+                dom.backdropList.classList.remove('show');
                 dom.iconExpand.style.display = 'block';
                 dom.iconCollapse.style.display = 'none';
                 document.body.style.overflow = '';
@@ -627,16 +807,14 @@
         };
 
         dom.btnToggleExpand.addEventListener('click', toggleExpandModal);
-        dom.backdrop.addEventListener('click', () => { if(isExpanded) toggleExpandModal(); });
+        dom.backdropList.addEventListener('click', () => { if(isListExpanded) toggleExpandModal(); });
 
         // --- Botão Limpar Tudo ---
         dom.btnClearAll.addEventListener('click', () => {
-            if (products.length === 0 && dom.pasteArea.value === '') return;
-            
-            if (confirm("Tem certeza que deseja limpar todo o orçamento atual e começar um novo?")) {
+            if (products.length === 0) return;
+            if (confirm("Tem certeza que deseja limpar todo o orçamento atual? (O Orçamento Base não será apagado)")) {
                 products = [];
                 nextId = 1;
-                dom.pasteArea.value = '';
                 dom.productName.value = '';
                 dom.productQuantity.value = '1';
                 dom.productPrice.value = '';
@@ -646,7 +824,7 @@
             }
         });
 
-        // --- Events (Manual / Comum) ---
+        // --- Events (Manual) ---
         dom.btnAddProduct.addEventListener('click', () => {
             addProduct(dom.productName.value, dom.productQuantity.value, dom.productPrice.value);
             dom.productName.value = '';
@@ -674,138 +852,11 @@
             }
         });
 
-        const showToast = (message = "Ação concluída!") => {
+        const showToast = (message) => {
             const span = dom.toast.querySelector('span');
             if(span) span.textContent = message;
             dom.toast.classList.add('show');
             setTimeout(() => dom.toast.classList.remove('show'), 3000);
-        };
-
-        // Extract using basic rules
-        dom.btnExtractText.addEventListener('click', () => {
-            const text = dom.pasteArea.value;
-            if (text.trim()) {
-                extractDataFromTextBasic(text);
-                dom.pasteArea.value = '';
-            } else {
-                alert("Por favor, cole o texto do orçamento antes de extrair.");
-            }
-        });
-
-        const extractDataFromTextBasic = (text) => {
-            const lines = text.split('\n').map(l => l.trim()).filter(l => l);
-            const tokens = [];
-
-            lines.forEach((line, lineIndex) => {
-                // Ignora imediatamente linhas perigosas que contêm preços nulos (totais, descontos, rodapés)
-                if (/^(NÃO É VÁLIDO|ORÇAMENTO|CLIENTE|CÓDIGO|DESCRIÇÃO|TOTAL|DESCONTO|COND\.|ATENÇÃO|TODOS OS|NO ATO|OS VALORES|SEM AVISO|ASSINATURA)/i.test(line)) {
-                    return;
-                }
-                
-                let remainingLine = line;
-
-                // Extrair todos os preços do texto com robustez
-                const pr = /(?:R\$)?\s*(\d{1,3}(?:\.\d{3})*,\d{2})/g;
-                let m;
-                while ((m = pr.exec(line)) !== null) {
-                    const val = parseCurrencyToFloat(m[1]);
-                    // IGNORAR PREÇOS ZERADOS EVITA PEGAR O VALOR DO "DESCONTO" COMO PRODUTO
-                    if (val > 0) { 
-                        tokens.push({ type: 'PRICE', value: val, claimed: false, lineIdx: lineIndex });
-                    }
-                    remainingLine = remainingLine.replace(m[0], ' ');
-                }
-                
-                const ur = /\b(UN|PC|KG|MT|CX|PR|M2|M3|LTS|PCT|UND|M)\b/gi;
-                while ((m = ur.exec(remainingLine)) !== null) {
-                    tokens.push({ type: 'UNIT', value: m[1].toUpperCase(), claimed: false, lineIdx: lineIndex });
-                    remainingLine = remainingLine.replace(m[0], ' ');
-                }
-                
-                const nr = /\b(\d+)\b/g;
-                while ((m = nr.exec(remainingLine)) !== null) {
-                    let num = parseInt(m[1], 10);
-                    tokens.push({ type: 'NUMBER', value: num, claimed: false, lineIdx: lineIndex });
-                    remainingLine = remainingLine.replace(m[0], ' ');
-                }
-                
-                remainingLine = remainingLine.replace(/[^\w\s/.-]/g, '').trim();
-                if (remainingLine.length > 3 && /[A-Za-z]/.test(remainingLine)) {
-                    tokens.push({ type: 'NAME', value: remainingLine, claimed: false, lineIdx: lineIndex });
-                }
-            });
-
-            let itemsAdded = 0;
-
-            const findClosest = (currentIndex, type, conditionFn, maxDist = 15) => {
-                let distance = 1;
-                while (distance <= maxDist) {
-                    let forward = tokens[currentIndex + distance];
-                    let backward = tokens[currentIndex - distance];
-                    
-                    if (forward && forward.type === type && conditionFn(forward)) return forward;
-                    if (backward && backward.type === type && conditionFn(backward)) return backward;
-                    
-                    distance++;
-                }
-                return null;
-            };
-
-            tokens.forEach((token, index) => {
-                if (token.type === 'UNIT' && !token.claimed) {
-                    token.claimed = true;
-                    
-                    let nameObj = findClosest(index, 'NAME', t => !t.claimed);
-                    let qtyObj = findClosest(index, 'NUMBER', t => !t.claimed && t.value < 1000);
-                    
-                    let price1Obj = findClosest(index, 'PRICE', t => !t.claimed);
-                    let price2Obj = null;
-                    
-                    if (price1Obj) {
-                        price1Obj.claimed = true; 
-                        let p1Idx = tokens.indexOf(price1Obj);
-                        
-                        if (p1Idx + 1 < tokens.length && tokens[p1Idx + 1].type === 'PRICE' && !tokens[p1Idx + 1].claimed) {
-                            price2Obj = tokens[p1Idx + 1];
-                        } else if (p1Idx - 1 >= 0 && tokens[p1Idx - 1].type === 'PRICE' && !tokens[p1Idx - 1].claimed) {
-                            price2Obj = tokens[p1Idx - 1];
-                        } else {
-                            price2Obj = findClosest(index, 'PRICE', t => !t.claimed);
-                        }
-                        if (price2Obj) price2Obj.claimed = true;
-                    }
-                    
-                    if (nameObj && price1Obj) {
-                        nameObj.claimed = true;
-                        if (qtyObj) qtyObj.claimed = true;
-                        
-                        const name = nameObj.value;
-                        const qty = qtyObj ? qtyObj.value : 1;
-                        const p1 = price1Obj.value; // Float limpo do algoritmo novo
-                        const p2 = price2Obj ? price2Obj.value : p1;
-                        
-                        // Garante que pega sempre o unitário da linha se houver
-                        const unitPrice = Math.min(p1, p2); 
-                        
-                        products.push({
-                            id: nextId++,
-                            name: name,
-                            quantity: qty,
-                            originalPrice: unitPrice,
-                            percentApplied: 0,
-                            currentPrice: unitPrice
-                        });
-                        itemsAdded++;
-                    }
-                }
-            });
-
-            if (itemsAdded > 0) {
-                updateUI();
-                showToast(`${itemsAdded} produtos extraídos.`);
-            } else {
-                alert("Não foi possível identificar itens no texto. Verifique o formato do orçamento colado.");
-            }
         };
 
         // --- Gerenciamento da Transição de Temas ---
@@ -823,9 +874,7 @@
             const savedTheme = localStorage.getItem('fintechAppTheme');
             const systemPrefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
             let theme = savedTheme || (systemPrefersDark ? 'dark' : 'light');
-            
             if (!themes.includes(theme)) theme = 'light';
-            
             document.documentElement.setAttribute('data-theme', theme);
             updateThemeIcons(theme);
         };
@@ -833,16 +882,9 @@
         dom.themeToggle.addEventListener('click', () => {
             const currentTheme = document.documentElement.getAttribute('data-theme') || 'light';
             const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
-            
             document.documentElement.setAttribute('data-theme', newTheme);
             localStorage.setItem('fintechAppTheme', newTheme);
             updateThemeIcons(newTheme);
-            
-            const nomesTemas = {
-                'light': 'Claro',
-                'dark': 'Escuro'
-            };
-            showToast(`Tema alterado: ${nomesTemas[newTheme]}`);
         });
 
         // Initialize
