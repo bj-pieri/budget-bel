@@ -538,12 +538,19 @@
             text-overflow: ellipsis;
         }
 
-        .sidebar-proposal-del {
-            width: 24px;
-            height: 24px;
+        .sidebar-proposal-actions {
+            display: inline-flex;
+            align-items: center;
+            gap: 1px;
             margin-right: 4px;
+            flex-shrink: 0;
+        }
+
+        .sidebar-proposal-del {
+            width: 22px;
+            height: 22px;
             border: 0;
-            border-radius: 6px;
+            border-radius: 5px;
             background: transparent;
             color: var(--sidebar-text-subtle);
             display: inline-flex;
@@ -551,13 +558,42 @@
             justify-content: center;
             cursor: pointer;
             flex-shrink: 0;
-            opacity: 0.72;
+            opacity: 0.75;
         }
 
         .sidebar-proposal-del:hover {
             background: var(--sidebar-control-bg);
             color: var(--sidebar-text);
             opacity: 1;
+        }
+
+        .sidebar-footer-tools {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px;
+        }
+
+        .sidebar-tool-btn {
+            height: 32px;
+            padding: 0 8px;
+            border-radius: 8px;
+            border: 1px solid var(--sidebar-control-border);
+            background: var(--sidebar-control-bg);
+            color: var(--sidebar-text-muted);
+            font-size: 0.74rem;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .sidebar-tool-btn:hover {
+            background: var(--sidebar-active-bg);
+            border-color: var(--sidebar-control-focus);
+            color: var(--sidebar-text);
         }
 
         .sidebar-summary-box {
@@ -688,6 +724,7 @@
         .app-shell.sidebar-collapsed .sidebar-divider,
         .app-shell.sidebar-collapsed .sidebar-proposals-section,
         .app-shell.sidebar-collapsed .sidebar-summary-box,
+        .app-shell.sidebar-collapsed .sidebar-footer-tools,
         .app-shell.sidebar-collapsed .sidebar-theme-text,
         .app-shell.sidebar-collapsed .sidebar-theme-chevron,
         .app-shell.sidebar-collapsed .sidebar-clear-btn span { display: none; }
@@ -944,6 +981,11 @@
         .card-badge {
             display: inline-flex;
             align-items: center;
+            justify-content: center;
+            width: fit-content;
+            max-width: 100%;
+            flex: 0 0 auto;
+            white-space: nowrap;
             padding: 2px 8px;
             border-radius: var(--radius-xs);
             background: var(--brand-soft);
@@ -1266,6 +1308,28 @@
             color: var(--danger);
         }
 
+        .table-row-actions {
+            display: inline-flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 2px;
+        }
+
+        .btn-fav-ghost {
+            background: transparent;
+            border-color: transparent;
+            color: var(--text-muted);
+            width: 30px;
+            height: 30px;
+            padding: 0;
+            border-radius: var(--radius-sm);
+        }
+
+        .btn-fav-ghost:hover {
+            background: var(--brand-soft);
+            color: var(--brand-primary);
+        }
+
         /* --- Proposal Items Table --- */
         .table-container {
             position: relative;
@@ -1286,11 +1350,11 @@
         }
 
         th:nth-child(1) { width: 13%; text-align: left; padding-left: 14px; }
-        th:nth-child(2) { width: 39%; text-align: left; }
+        th:nth-child(2) { width: 36%; text-align: left; }
         th:nth-child(3) { width: 14%; }
         th:nth-child(4) { width: 15%; }
         th:nth-child(5) { width: 14%; }
-        th:nth-child(6) { width: 5%; }
+        th:nth-child(6) { width: 8%; }
 
         thead th {
             position: sticky;
@@ -1814,6 +1878,114 @@
             gap: 12px;
         }
 
+        .confirm-dialog.is-wide {
+            width: min(540px, 95vw);
+            max-height: 88vh;
+            overflow-y: auto;
+        }
+
+        .modal-header-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .modal-header-row h3 {
+            font-size: 1rem;
+            font-weight: 700;
+        }
+
+        .logo-preview-wrap {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 10px;
+            border-radius: var(--radius-md);
+            background: var(--bg-surface-subtle);
+            border: 1px solid var(--border-subtle);
+        }
+
+        .logo-preview-thumb {
+            max-width: 110px;
+            max-height: 40px;
+            object-fit: contain;
+            display: none;
+            border-radius: 4px;
+            background: #ffffff;
+            padding: 3px;
+            border: 1px solid var(--border-subtle);
+        }
+
+        .saved-items-list {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            max-height: 310px;
+            overflow-y: auto;
+            padding-right: 2px;
+        }
+
+        .saved-item-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 9px 11px;
+            border-radius: var(--radius-md);
+            background: var(--bg-surface-subtle);
+            border: 1px solid var(--border-subtle);
+        }
+
+        .saved-item-info {
+            flex: 1;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .saved-item-desc {
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            overflow-wrap: anywhere;
+        }
+
+        .saved-item-meta {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.74rem;
+            color: var(--text-muted);
+        }
+
+        .saved-item-actions {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            flex-shrink: 0;
+        }
+
+        .backup-stats-box {
+            padding: 10px 12px;
+            border-radius: var(--radius-md);
+            background: var(--bg-surface-subtle);
+            border: 1px solid var(--border-subtle);
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        .backup-stats-box strong {
+            color: var(--text-primary);
+        }
+
         .confirm-dialog h3 { font-size: 1rem; font-weight: 700; }
         .confirm-dialog p { font-size: 0.82rem; color: var(--text-secondary); }
         .confirm-actions { display: flex; justify-content: flex-end; gap: 8px; }
@@ -1917,6 +2089,19 @@
                 padding-bottom: 10px;
                 margin-bottom: 14px;
                 border-bottom: 1.5px solid #141413;
+            }
+
+            .a4-header-brand {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+            }
+
+            .a4-logo-img {
+                max-width: 110px;
+                max-height: 44px;
+                object-fit: contain;
+                display: block;
             }
 
             .a4-doc-title {
@@ -2146,6 +2331,26 @@
                 padding-bottom: 4px;
             }
 
+            .a4-deposit-block {
+                margin-top: 4px;
+                padding-top: 5px;
+                border-top: 1px dashed #d4d1cb;
+            }
+
+            .a4-deposit-row {
+                display: flex;
+                justify-content: space-between;
+                align-items: baseline;
+                font-size: 8.3pt;
+                color: #44423e;
+                padding: 2px 0;
+            }
+
+            .a4-deposit-row strong {
+                color: #141413;
+                font-weight: 600;
+            }
+
             .a4-sim-wrap {
                 display: flex;
                 justify-content: flex-end;
@@ -2319,7 +2524,10 @@
                 font-size: 0.7rem;
                 font-weight: 600;
             }
-            tbody td[data-label="Tipo"],
+            tbody td[data-label="Tipo"] {
+                grid-column: 1 / -1;
+                align-items: flex-start;
+            }
             tbody td[data-label="Descrição"] { grid-column: 1 / -1; }
             tbody td[data-label="Subtotal"] {
                 grid-column: 1 / -1;
@@ -2427,6 +2635,14 @@
             font-size: 13px;
             line-height: 1;
             margin-bottom: 2px;
+        }
+
+        .rcp-logo-img {
+            max-width: 120px;
+            max-height: 40px;
+            object-fit: contain;
+            display: none;
+            margin-bottom: 4px;
         }
 
         .rcp-title {
@@ -2641,6 +2857,30 @@
             margin-top: 1px;
         }
 
+        .rcp-deposit-box {
+            margin-top: 6px;
+            padding-top: 6px;
+            border-top: 1px dotted var(--receipt-rule, #ccc4b4);
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+            font-size: 11px;
+        }
+
+        .rcp-deposit-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 8px;
+            color: var(--receipt-ink-muted, #666058);
+        }
+
+        .rcp-deposit-row strong {
+            color: var(--receipt-ink, #1b1917);
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
         .rcp-sim-box {
             padding: 10px 0;
             border-bottom: 1px dashed var(--receipt-rule, #ccc4b4);
@@ -2755,6 +2995,145 @@
         </div>
     </div>
 
+    <!-- Modal 1: Persistent Technician Profile & Default Terms -->
+    <div id="profileModalBackdrop" class="confirm-modal-backdrop" aria-hidden="true">
+        <div class="confirm-dialog is-wide" role="dialog" aria-modal="true" aria-labelledby="profileModalTitle">
+            <div class="modal-header-row">
+                <h3 id="profileModalTitle">Meu Perfil e Padrões</h3>
+                <button type="button" class="btn btn-icon" id="btnCloseProfileModal" aria-label="Fechar">
+                    <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+                </button>
+            </div>
+            <div class="space-y">
+                <div class="form-grid-equal">
+                    <div class="space-y-sm">
+                        <label for="profileTechName">Nome do Técnico</label>
+                        <input type="text" id="profileTechName" class="input" placeholder="Ex.: Carlos Eduardo Mendes" autocomplete="off">
+                    </div>
+                    <div class="space-y-sm">
+                        <label for="profileCompanyName">Empresa / Nome Comercial</label>
+                        <input type="text" id="profileCompanyName" class="input" placeholder="Ex.: Mendes Elétrica &amp; Segurança" autocomplete="off">
+                    </div>
+                </div>
+                <div class="form-grid-equal">
+                    <div class="space-y-sm">
+                        <label for="profilePhone">Telefone / WhatsApp (opcional)</label>
+                        <input type="text" id="profilePhone" class="input" placeholder="Ex.: (11) 99876-5432" autocomplete="off">
+                    </div>
+                    <div class="space-y-sm">
+                        <label for="profileDocument">CPF / CNPJ (opcional)</label>
+                        <input type="text" id="profileDocument" class="input" placeholder="Ex.: 12.345.678/0001-99" autocomplete="off">
+                    </div>
+                </div>
+                <div class="space-y-sm">
+                    <label for="profileDefaultValidity">Validade padrão para novas propostas</label>
+                    <select id="profileDefaultValidity" class="input">
+                        <option value="7">7 dias</option>
+                        <option value="15">15 dias</option>
+                        <option value="30">30 dias</option>
+                        <option value="0">Sem validade definida</option>
+                    </select>
+                </div>
+                <div class="space-y-sm">
+                    <label for="profileDefaultObs">Observações padrão (garantia, prazo, condições)</label>
+                    <textarea id="profileDefaultObs" class="input" rows="3" placeholder="Ex.: Garantia de 90 dias sobre os serviços executados."></textarea>
+                </div>
+                <div class="space-y-sm">
+                    <label>Logotipo da Empresa (opcional — salvo localmente)</label>
+                    <div class="logo-preview-wrap">
+                        <img id="profileLogoPreview" class="logo-preview-thumb" alt="Prévia do logotipo">
+                        <div class="flex-row" style="flex:1;justify-content:space-between;">
+                            <span id="profileLogoStatus" style="font-size:0.78rem;color:var(--text-muted);">Nenhum logotipo definido</span>
+                            <div class="flex-row">
+                                <button type="button" class="btn btn-outline btn-sm" id="btnChooseProfileLogo">Carregar imagem</button>
+                                <button type="button" class="btn btn-secondary btn-sm" id="btnRemoveProfileLogo" style="display:none;">Remover</button>
+                            </div>
+                        </div>
+                        <input type="file" id="profileLogoInput" accept="image/*" style="display:none;">
+                    </div>
+                </div>
+            </div>
+            <div class="confirm-actions" style="justify-content:space-between;padding-top:4px;">
+                <button type="button" class="btn btn-secondary btn-sm" id="btnApplyProfileToCurrent">Aplicar na proposta atual</button>
+                <div class="flex-row">
+                    <button type="button" class="btn btn-outline btn-sm" id="btnCancelProfileModal">Cancelar</button>
+                    <button type="button" class="btn btn-primary btn-sm" id="btnSaveProfileModal">Salvar Perfil</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 2: Local Backup & Restore (JSON Export / Import) -->
+    <div id="backupModalBackdrop" class="confirm-modal-backdrop" aria-hidden="true">
+        <div class="confirm-dialog is-wide" role="dialog" aria-modal="true" aria-labelledby="backupModalTitle">
+            <div class="modal-header-row">
+                <h3 id="backupModalTitle">Backup e Restauração Local</h3>
+                <button type="button" class="btn btn-icon" id="btnCloseBackupModal" aria-label="Fechar">
+                    <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+                </button>
+            </div>
+            <div class="backup-stats-box" id="backupStatsBox">
+                <span>Propostas salvas: <strong id="txtBackupProposalsCount">0</strong></span>
+                <span>Itens favoritos: <strong id="txtBackupItemsCount">0</strong></span>
+                <span>Perfil: <strong id="txtBackupProfileState">Não configurado</strong></span>
+            </div>
+            <div class="space-y">
+                <div class="export-box">
+                    <div class="export-box-head">
+                        <span class="export-box-title">Exportar dados (.json)</span>
+                    </div>
+                    <p style="font-size:0.78rem;color:var(--text-secondary);">Salve uma cópia de todas as propostas, perfil e itens favoritos no seu dispositivo.</p>
+                    <div>
+                        <button type="button" class="btn btn-primary btn-sm" id="btnExportBackupJson">Baixar Backup (.json)</button>
+                    </div>
+                </div>
+                <div class="export-box">
+                    <div class="export-box-head">
+                        <span class="export-box-title">Restaurar backup (.json)</span>
+                    </div>
+                    <div class="space-y-sm">
+                        <label for="backupImportMode">Modo de importação</label>
+                        <select id="backupImportMode" class="input" style="height:34px;font-size:0.8rem;">
+                            <option value="merge">Mesclar com propostas atuais (recomendado)</option>
+                            <option value="replace">Substituir todos os dados atuais</option>
+                        </select>
+                    </div>
+                    <div>
+                        <button type="button" class="btn btn-outline btn-sm" id="btnTriggerImportBackup">Selecionar arquivo .json</button>
+                        <input type="file" id="backupFileInput" accept=".json,application/json" style="display:none;">
+                    </div>
+                </div>
+            </div>
+            <div class="confirm-actions">
+                <button type="button" class="btn btn-outline btn-sm" id="btnDoneBackupModal">Fechar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 3: Personal Reusable Items ("Meus Itens Frequentes") -->
+    <div id="savedItemsModalBackdrop" class="confirm-modal-backdrop" aria-hidden="true">
+        <div class="confirm-dialog is-wide" role="dialog" aria-modal="true" aria-labelledby="savedItemsModalTitle">
+            <div class="modal-header-row">
+                <h3 id="savedItemsModalTitle">Meus Itens Frequentes</h3>
+                <button type="button" class="btn btn-icon" id="btnCloseSavedItemsModal" aria-label="Fechar">
+                    <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+                </button>
+            </div>
+            <div class="flex-row" style="justify-content:space-between;">
+                <input type="text" id="savedItemsSearch" class="input" style="flex:1;height:34px;font-size:0.82rem;" placeholder="Buscar nos seus itens salvos..." autocomplete="off">
+                <div class="export-tabs" role="tablist" aria-label="Filtrar favoritos">
+                    <button type="button" class="export-tab active" data-fav-filter="all">Todos</button>
+                    <button type="button" class="export-tab" data-fav-filter="product">Materiais</button>
+                    <button type="button" class="export-tab" data-fav-filter="service">Serviços</button>
+                </div>
+            </div>
+            <div class="saved-items-list" id="savedItemsList"></div>
+            <div class="confirm-actions">
+                <button type="button" class="btn btn-outline btn-sm" id="btnDoneSavedItemsModal">Fechar</button>
+            </div>
+        </div>
+    </div>
+
     <!-- Main Trendly Application Shell -->
     <div class="app-shell" id="appShell">
 
@@ -2841,6 +3220,17 @@
                 </div>
 
                 <div class="sidebar-footer">
+                    <div class="sidebar-footer-tools">
+                        <button type="button" class="sidebar-tool-btn" id="btnOpenProfileModal" title="Meu Perfil e Padrões">
+                            <svg class="icon" style="width:0.84rem;height:0.84rem;" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                            <span>Perfil</span>
+                        </button>
+                        <button type="button" class="sidebar-tool-btn" id="btnOpenBackupModal" title="Backup e Restauração Local">
+                            <svg class="icon" style="width:0.84rem;height:0.84rem;" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+                            <span>Backup</span>
+                        </button>
+                    </div>
+
                     <button type="button" class="sidebar-theme-card" id="btnThemeToggle" title="Alternar tema">
                         <span class="sidebar-theme-avatar">
                             <svg id="icon-sun" class="icon" style="display:none;" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
@@ -2888,6 +3278,9 @@
                     </div>
 
                     <div class="header-actions">
+                        <button type="button" class="btn btn-outline btn-pill btn-sm" id="btnHeaderDuplicate" title="Duplicar proposta atual">
+                            Duplicar
+                        </button>
                         <button type="button" class="btn btn-outline btn-pill btn-sm" id="btnHeaderNew">
                             Nova Proposta
                         </button>
@@ -2988,6 +3381,15 @@
                         </div>
                         <div class="flex-row" style="justify-content: space-between;">
                             <span class="live-subtotal-pill">Subtotal do item: <strong id="txtBuilderPreviewSubtotal">R$ 0,00</strong></span>
+                            <div class="flex-row">
+                                <button type="button" class="btn btn-secondary btn-sm" id="btnSaveDraftFavorite" title="Salvar este item nos seus favoritos">
+                                    <svg class="icon" style="width:0.84rem;height:0.84rem;" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                                    Salvar nos favoritos
+                                </button>
+                                <button type="button" class="btn btn-outline btn-sm" id="btnOpenSavedItemsModal">
+                                    Meus Itens <span id="badgeSavedItemsCount" style="color:var(--text-muted);font-weight:600;">(0)</span>
+                                </button>
+                            </div>
                         </div>
                     </div>
                 </section>
@@ -3082,8 +3484,16 @@
                                 <span class="total-val" id="txtSummaryPayment">PIX QR Code</span>
                             </div>
                             <div class="total-row" id="rowSummaryInstallment" style="display:none;padding-top:2px;font-size:0.8rem;">
-                                <span>Parcelamento</span>
+                                <span id="txtSummaryInstallmentLabel">Parcelamento</span>
                                 <span class="total-val" id="txtSummaryInstallment">1× de R$ 0,00</span>
+                            </div>
+                            <div class="total-row" id="rowSummaryDeposit" style="display:none;padding-top:2px;font-size:0.8rem;">
+                                <span id="txtSummaryDepositLabel">Sinal na aprovação (50%)</span>
+                                <span class="total-val" id="txtSummaryDepositVal">R$ 0,00</span>
+                            </div>
+                            <div class="total-row" id="rowSummaryBalance" style="display:none;padding-top:2px;font-size:0.8rem;">
+                                <span>Saldo na conclusão</span>
+                                <span class="total-val" id="txtSummaryBalanceVal">R$ 0,00</span>
                             </div>
                         </div>
                     </div>
@@ -3093,8 +3503,11 @@
                 <section class="card" id="sectionTechnician" aria-labelledby="technicianSectionTitle">
                     <div class="card-header">
                         <h2 class="card-title" id="technicianSectionTitle">4. Identificação do Técnico / Empresa</h2>
+                        <button type="button" class="btn btn-secondary btn-pill btn-sm" id="btnFillFromProfile" title="Preencher com seu perfil salvo">
+                            Usar meu perfil
+                        </button>
                     </div>
-                    <div class="card-content">
+                    <div class="card-content space-y">
                         <div class="form-grid-equal">
                             <div class="space-y-sm">
                                 <label for="technicianName">Nome do Técnico (opcional)</label>
@@ -3103,6 +3516,16 @@
                             <div class="space-y-sm">
                                 <label for="companyName">Empresa / Nome Comercial (opcional)</label>
                                 <input type="text" id="companyName" class="input" placeholder="Ex.: Mendes Instalações &amp; Segurança" autocomplete="off">
+                            </div>
+                        </div>
+                        <div class="form-grid-equal">
+                            <div class="space-y-sm">
+                                <label for="technicianPhone">Telefone / WhatsApp (opcional)</label>
+                                <input type="text" id="technicianPhone" class="input" placeholder="Ex.: (11) 99876-5432" autocomplete="off">
+                            </div>
+                            <div class="space-y-sm">
+                                <label for="technicianDocument">CPF / CNPJ (opcional)</label>
+                                <input type="text" id="technicianDocument" class="input" placeholder="Ex.: 12.345.678/0001-99" autocomplete="off">
                             </div>
                         </div>
                     </div>
@@ -3159,7 +3582,19 @@
                                     </label>
                                 </div>
 
-                                <!-- 4. Optional PIX / Cash Discount Simulation -->
+                                <!-- 4. Deposit / Split Payment Terms ("Sinal / Entrada") -->
+                                <div class="payment-subgroup" id="paymentDepositControls">
+                                    <label class="check-pill">
+                                        <input type="checkbox" id="chkEnableDeposit">
+                                        Exigir sinal / entrada na aprovação
+                                    </label>
+                                    <div class="space-y-sm" id="depositInputWrap" style="display:none;">
+                                        <label for="depositPercent">Percentual do sinal (%)</label>
+                                        <input type="number" id="depositPercent" class="input no-spin" placeholder="Ex.: 50" value="50" min="1" max="99" step="1" autocomplete="off">
+                                    </div>
+                                </div>
+
+                                <!-- 5. Optional PIX / Cash Discount Simulation -->
                                 <div class="payment-subgroup" id="paymentSimulationControls">
                                     <label class="check-pill">
                                         <input type="checkbox" id="chkShowDiscountSimulation">
@@ -3187,10 +3622,21 @@
                                     <strong id="txtPaymentFinalTotal">R$ 0,00</strong>
                                 </div>
                                 <div class="surcharge-row" id="rowPaymentInstallment" style="display:none;">
-                                    <span>Parcelamento</span>
+                                    <span id="txtPaymentInstallmentLabel">Parcelamento</span>
                                     <strong id="txtPaymentInstallment">1× de R$ 0,00</strong>
                                 </div>
                                 <div class="surcharge-status-note" id="txtPaymentInstallmentNote" style="display:none;text-align:right;padding-top:0;"></div>
+                                <div class="surcharge-sim-box" id="paymentDepositPreviewBox" style="display:none;">
+                                    <span class="surcharge-sim-title">Sinal / Entrada</span>
+                                    <div class="surcharge-row">
+                                        <span id="txtPaymentDepositLabel">Sinal na aprovação (50%)</span>
+                                        <strong id="txtPaymentDepositAmount">R$ 0,00</strong>
+                                    </div>
+                                    <div class="surcharge-row">
+                                        <span>Saldo na conclusão</span>
+                                        <strong id="txtPaymentBalanceAmount">R$ 0,00</strong>
+                                    </div>
+                                </div>
                                 <div class="surcharge-status-note" id="txtPaymentStatus">Pagamento selecionado: PIX QR Code.</div>
 
                                 <div class="surcharge-sim-box" id="paymentSimPreviewBox" style="display:none;">
@@ -3292,7 +3738,8 @@
                                 <div class="pos-paper-viewport">
                                     <article class="thermal-receipt is-completed" id="thermalReceiptPaper" aria-label="Prévia da proposta">
                                         <header class="rcp-header">
-                                            <span class="rcp-logo-circle">P</span>
+                                            <img class="rcp-logo-img" id="rcpLogoImg" alt="Logotipo">
+                                            <span class="rcp-logo-circle" id="rcpLogoCircle">P</span>
                                             <div class="rcp-title">PROPOSTA DE SERVIÇO</div>
                                         </header>
 
@@ -3345,10 +3792,20 @@
                                                 <span class="rcp-payment-badge" id="rcpTenderText">PIX QR CODE</span>
                                             </div>
                                             <div class="rcp-installment-row" id="rcpInstallmentRow" style="display:none;">
-                                                <span>PARCELAMENTO</span>
+                                                <span id="rcpInstallmentLabel">PARCELAMENTO</span>
                                                 <strong id="rcpInstallmentVal"></strong>
                                             </div>
                                             <div class="rcp-installment-note" id="rcpInstallmentNote" style="display:none;"></div>
+                                            <div class="rcp-deposit-box" id="rcpDepositBlock" style="display:none;">
+                                                <div class="rcp-deposit-row">
+                                                    <span id="rcpDepositLabel">SINAL NA APROVAÇÃO (50%)</span>
+                                                    <strong id="rcpDepositVal">R$ 0,00</strong>
+                                                </div>
+                                                <div class="rcp-deposit-row">
+                                                    <span id="rcpBalanceLabel">SALDO NA CONCLUSÃO</span>
+                                                    <strong id="rcpBalanceVal">R$ 0,00</strong>
+                                                </div>
+                                            </div>
                                         </div>
 
                                         <div class="rcp-sim-box" id="rcpSimBlock" style="display:none;">
@@ -3406,19 +3863,35 @@
         const themes = ['light', 'dark'];
         const ALLOWED_PAYMENT_METHODS = ['PIX QR Code', 'Cartão', 'Dinheiro'];
         const PROPOSALS_STORAGE_KEY = 'orcamentosProposalsV2';
+        const PROFILE_STORAGE_KEY = 'orcamentosProfileV1';
+        const SAVED_ITEMS_STORAGE_KEY = 'orcamentosSavedItemsV1';
         const LEGACY_PROPOSAL_STORAGE_KEY = 'orcamentosCurrentProposalV1';
         const LEGACY_SEQ_STORAGE_KEY = 'orcamentosProposalSeqV1';
+
+        const DEFAULT_TECHNICIAN_PROFILE = {
+            name: '',
+            company: '',
+            phone: '',
+            document: '',
+            defaultValidityDays: 7,
+            defaultObservations: '',
+            logoDataUrl: ''
+        };
 
         let proposalSeq = 1;
         let nextItemId = 1;
         let activeItemType = 'product'; // 'product' | 'service'
+        let activeFavFilter = 'all'; // 'all' | 'product' | 'service'
         let editingItemId = null;
         let undoItemsSnapshot = null;
         let pendingDeleteProposalId = null;
 
-        // Multi-proposal collection state
+        // Multi-proposal, profile & reusable items state
         let proposals = [];
         let activeProposalId = null;
+        let technicianProfile = { ...DEFAULT_TECHNICIAN_PROFILE };
+        let profileDraftLogo = '';
+        let savedItems = [];
 
         // Printer UI state (temporary UI state — never persisted)
         let printerState = 'completed';
@@ -3486,32 +3959,52 @@
             return Math.min(24, n);
         };
 
+        const clampDepositPercent = (val, fallback = 50) => {
+            const n = Number(val);
+            if (!Number.isFinite(n) || n < 1 || n > 99) return fallback;
+            return Math.min(99, Math.max(1, Math.round(n * 100) / 100));
+        };
+
+        const generateSavedItemUid = () => {
+            const rand = Math.random().toString(36).slice(2, 8);
+            return `fav_${Date.now().toString(36)}_${rand}`;
+        };
+
         // Shared Proposal Data Model (Single Source of Truth for UI, PNG & A4 PDF)
-        const createEmptyProposal = (seqOverride = proposalSeq) => ({
-            id: generateProposalUid(),
-            code: defaultProposalCode(seqOverride),
-            date: getTodayIsoDate(),
-            validityDays: 7,
-            paymentMethod: 'PIX QR Code',
-            cardInstallments: 1,
-            cardSurchargePercent: 0,
-            showCardSurchargeInExport: true,
-            pixCashDiscountPercent: 0,
-            applyPixCashDiscount: false,
-            simulatedDiscountPercent: 0,
-            showDiscountSimulation: false,
-            includeSignature: true,
-            client: {
-                name: '',
-                address: ''
-            },
-            items: [], // { id, type: 'product'|'service', description, quantity, unitPrice, subtotal }
-            observations: '',
-            technician: {
-                name: '',
-                company: ''
-            }
-        });
+        const createEmptyProposal = (seqOverride = proposalSeq) => {
+            const defaultVal = [0, 7, 15, 30].includes(Number(technicianProfile?.defaultValidityDays))
+                ? Number(technicianProfile.defaultValidityDays)
+                : 7;
+            return {
+                id: generateProposalUid(),
+                code: defaultProposalCode(seqOverride),
+                date: getTodayIsoDate(),
+                validityDays: defaultVal,
+                paymentMethod: 'PIX QR Code',
+                cardInstallments: 1,
+                cardSurchargePercent: 0,
+                showCardSurchargeInExport: true,
+                pixCashDiscountPercent: 0,
+                applyPixCashDiscount: false,
+                depositEnabled: false,
+                depositPercent: 50,
+                simulatedDiscountPercent: 0,
+                showDiscountSimulation: false,
+                includeSignature: true,
+                client: {
+                    name: '',
+                    address: ''
+                },
+                items: [], // { id, type: 'product'|'service', description, quantity, unitPrice, subtotal }
+                observations: String(technicianProfile?.defaultObservations || ''),
+                technician: {
+                    name: String(technicianProfile?.name || ''),
+                    company: String(technicianProfile?.company || ''),
+                    phone: String(technicianProfile?.phone || ''),
+                    document: String(technicianProfile?.document || '')
+                }
+            };
+        };
 
         let proposal = createEmptyProposal(1);
 
@@ -3578,6 +4071,8 @@
                 ? Math.min(100, roundMoney(Number(rec.pixCashDiscountPercent)))
                 : 0,
             applyPixCashDiscount: Boolean(rec?.applyPixCashDiscount),
+            depositEnabled: Boolean(rec?.depositEnabled),
+            depositPercent: clampDepositPercent(rec?.depositPercent, 50),
             simulatedDiscountPercent: Number.isFinite(Number(rec?.simulatedDiscountPercent)) && Number(rec.simulatedDiscountPercent) >= 0
                 ? Math.min(100, roundMoney(Number(rec.simulatedDiscountPercent)))
                 : 0,
@@ -3602,7 +4097,9 @@
             observations: String(rec?.observations ?? ''),
             technician: {
                 name: String(rec?.technician?.name ?? ''),
-                company: String(rec?.technician?.company ?? '')
+                company: String(rec?.technician?.company ?? ''),
+                phone: String(rec?.technician?.phone ?? ''),
+                document: String(rec?.technician?.document ?? '')
             }
         });
 
@@ -3676,6 +4173,8 @@
                 showCardSurchargeInExport: typeof raw.showCardSurchargeInExport === 'boolean' ? raw.showCardSurchargeInExport : true,
                 pixCashDiscountPercent: safePixDiscount,
                 applyPixCashDiscount: Boolean(raw.applyPixCashDiscount),
+                depositEnabled: Boolean(raw.depositEnabled),
+                depositPercent: clampDepositPercent(raw.depositPercent, 50),
                 simulatedDiscountPercent: safeSimDiscount,
                 showDiscountSimulation: Boolean(raw.showDiscountSimulation),
                 includeSignature: typeof raw.includeSignature === 'boolean' ? raw.includeSignature : true,
@@ -3687,9 +4186,104 @@
                 observations: typeof raw.observations === 'string' ? raw.observations : '',
                 technician: {
                     name: typeof raw.technician?.name === 'string' ? raw.technician.name : '',
-                    company: typeof raw.technician?.company === 'string' ? raw.technician.company : ''
+                    company: typeof raw.technician?.company === 'string' ? raw.technician.company : '',
+                    phone: typeof raw.technician?.phone === 'string' ? raw.technician.phone : '',
+                    document: typeof raw.technician?.document === 'string' ? raw.technician.document : ''
                 }
             };
+        };
+
+        // --- Persistent Technician Profile & Reusable Saved Items Storage ---
+        const normalizeProfile = (raw) => {
+            if (!raw || typeof raw !== 'object' || Array.isArray(raw)) {
+                return { ...DEFAULT_TECHNICIAN_PROFILE };
+            }
+            const valDays = Number(raw.defaultValidityDays);
+            const rawLogo = typeof raw.logoDataUrl === 'string' ? raw.logoDataUrl.trim() : '';
+            const safeLogo = (rawLogo.startsWith('data:image/') && rawLogo.length < 220000) ? rawLogo : '';
+            return {
+                name: typeof raw.name === 'string' ? raw.name : '',
+                company: typeof raw.company === 'string' ? raw.company : '',
+                phone: typeof raw.phone === 'string' ? raw.phone : '',
+                document: typeof raw.document === 'string' ? raw.document : '',
+                defaultValidityDays: [0, 7, 15, 30].includes(valDays) ? valDays : 7,
+                defaultObservations: typeof raw.defaultObservations === 'string' ? raw.defaultObservations : '',
+                logoDataUrl: safeLogo
+            };
+        };
+
+        const isProfileConfigured = (prof = technicianProfile) => {
+            return Boolean(
+                prof.name.trim() ||
+                prof.company.trim() ||
+                prof.phone.trim() ||
+                prof.document.trim() ||
+                prof.defaultObservations.trim() ||
+                prof.logoDataUrl ||
+                Number(prof.defaultValidityDays) !== 7
+            );
+        };
+
+        const loadProfileFromStorage = () => {
+            try {
+                const raw = localStorage.getItem(PROFILE_STORAGE_KEY);
+                if (!raw) {
+                    technicianProfile = { ...DEFAULT_TECHNICIAN_PROFILE };
+                    return;
+                }
+                technicianProfile = normalizeProfile(JSON.parse(raw));
+            } catch (e) {
+                technicianProfile = { ...DEFAULT_TECHNICIAN_PROFILE };
+            }
+        };
+
+        const saveProfileToStorage = () => {
+            try {
+                technicianProfile = normalizeProfile(technicianProfile);
+                localStorage.setItem(PROFILE_STORAGE_KEY, JSON.stringify(technicianProfile));
+            } catch (e) {
+                // Ignore storage quota or private-mode errors gracefully
+            }
+        };
+
+        const normalizeSavedItem = (raw, seenIds = new Set()) => {
+            if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
+            const description = String(raw.description ?? '').trim();
+            const price = Number(raw.unitPrice);
+            if (!description || !Number.isFinite(price) || price < 0) return null;
+            let id = (typeof raw.id === 'string' && raw.id.trim()) ? raw.id.trim() : generateSavedItemUid();
+            while (seenIds.has(id)) id = generateSavedItemUid();
+            seenIds.add(id);
+            return {
+                id,
+                type: raw.type === 'service' ? 'service' : 'product',
+                description,
+                unitPrice: roundMoney(price)
+            };
+        };
+
+        const loadSavedItemsFromStorage = () => {
+            try {
+                const raw = localStorage.getItem(SAVED_ITEMS_STORAGE_KEY);
+                if (!raw) {
+                    savedItems = [];
+                    return;
+                }
+                const parsed = JSON.parse(raw);
+                const list = Array.isArray(parsed) ? parsed : (Array.isArray(parsed?.items) ? parsed.items : []);
+                const seen = new Set();
+                savedItems = list.map(it => normalizeSavedItem(it, seen)).filter(Boolean);
+            } catch (e) {
+                savedItems = [];
+            }
+        };
+
+        const saveSavedItemsToStorage = () => {
+            try {
+                localStorage.setItem(SAVED_ITEMS_STORAGE_KEY, JSON.stringify(savedItems));
+            } catch (e) {
+                // Ignore storage quota errors gracefully
+            }
         };
 
         const computeNextItemId = (targetProposal) => {
@@ -3792,9 +4386,12 @@
             sidebarBackdrop: document.getElementById('sidebarBackdrop'),
             btnSidebarCollapse: document.getElementById('btnSidebarCollapse'),
             btnMobileMenu: document.getElementById('btnMobileMenu'),
+            btnHeaderDuplicate: document.getElementById('btnHeaderDuplicate'),
             btnHeaderNew: document.getElementById('btnHeaderNew'),
             btnHeaderExport: document.getElementById('btnHeaderExport'),
             btnClearAll: document.getElementById('btnClearAll'),
+            btnOpenProfileModal: document.getElementById('btnOpenProfileModal'),
+            btnOpenBackupModal: document.getElementById('btnOpenBackupModal'),
             proposalCodeBadge: document.getElementById('proposalCodeBadge'),
             headerDatePill: document.getElementById('headerDatePill'),
             mobileTotalValue: document.getElementById('mobileTotalValue'),
@@ -3833,6 +4430,9 @@
             itemUnitPrice: document.getElementById('itemUnitPrice'),
             btnAddItem: document.getElementById('btnAddItem'),
             txtBuilderPreviewSubtotal: document.getElementById('txtBuilderPreviewSubtotal'),
+            btnSaveDraftFavorite: document.getElementById('btnSaveDraftFavorite'),
+            btnOpenSavedItemsModal: document.getElementById('btnOpenSavedItemsModal'),
+            badgeSavedItemsCount: document.getElementById('badgeSavedItemsCount'),
 
             // Section 3: Table & Details
             listCard: document.getElementById('listCard'),
@@ -3861,12 +4461,21 @@
             txtSummaryDiscountVal: document.getElementById('txtSummaryDiscountVal'),
             txtSummaryPayment: document.getElementById('txtSummaryPayment'),
             rowSummaryInstallment: document.getElementById('rowSummaryInstallment'),
+            txtSummaryInstallmentLabel: document.getElementById('txtSummaryInstallmentLabel'),
             txtSummaryInstallment: document.getElementById('txtSummaryInstallment'),
+            rowSummaryDeposit: document.getElementById('rowSummaryDeposit'),
+            txtSummaryDepositLabel: document.getElementById('txtSummaryDepositLabel'),
+            txtSummaryDepositVal: document.getElementById('txtSummaryDepositVal'),
+            rowSummaryBalance: document.getElementById('rowSummaryBalance'),
+            txtSummaryBalanceVal: document.getElementById('txtSummaryBalanceVal'),
             txtUpdatedTotal: document.getElementById('txtUpdatedTotal'),
 
             // Section 4: Technician / Company Identification
+            btnFillFromProfile: document.getElementById('btnFillFromProfile'),
             technicianName: document.getElementById('technicianName'),
             companyName: document.getElementById('companyName'),
+            technicianPhone: document.getElementById('technicianPhone'),
+            technicianDocument: document.getElementById('technicianDocument'),
 
             // Section 5: Unified Payment Conditions
             badgePaymentCondition: document.getElementById('badgePaymentCondition'),
@@ -3877,6 +4486,9 @@
             paymentCashDiscountControls: document.getElementById('paymentCashDiscountControls'),
             pixCashDiscountPercent: document.getElementById('pixCashDiscountPercent'),
             chkApplyPixCashDiscount: document.getElementById('chkApplyPixCashDiscount'),
+            chkEnableDeposit: document.getElementById('chkEnableDeposit'),
+            depositInputWrap: document.getElementById('depositInputWrap'),
+            depositPercent: document.getElementById('depositPercent'),
             chkShowDiscountSimulation: document.getElementById('chkShowDiscountSimulation'),
             simulatedDiscountPercent: document.getElementById('simulatedDiscountPercent'),
             txtPaymentOriginal: document.getElementById('txtPaymentOriginal'),
@@ -3886,8 +4498,13 @@
             txtPaymentFinalLabel: document.getElementById('txtPaymentFinalLabel'),
             txtPaymentFinalTotal: document.getElementById('txtPaymentFinalTotal'),
             rowPaymentInstallment: document.getElementById('rowPaymentInstallment'),
+            txtPaymentInstallmentLabel: document.getElementById('txtPaymentInstallmentLabel'),
             txtPaymentInstallment: document.getElementById('txtPaymentInstallment'),
             txtPaymentInstallmentNote: document.getElementById('txtPaymentInstallmentNote'),
+            paymentDepositPreviewBox: document.getElementById('paymentDepositPreviewBox'),
+            txtPaymentDepositLabel: document.getElementById('txtPaymentDepositLabel'),
+            txtPaymentDepositAmount: document.getElementById('txtPaymentDepositAmount'),
+            txtPaymentBalanceAmount: document.getElementById('txtPaymentBalanceAmount'),
             txtPaymentStatus: document.getElementById('txtPaymentStatus'),
             paymentSimPreviewBox: document.getElementById('paymentSimPreviewBox'),
             txtSimOriginal: document.getElementById('txtSimOriginal'),
@@ -3912,6 +4529,8 @@
             btnExportFormalPdf: document.getElementById('btnExportFormalPdf'),
 
             // Thermal Preview Elements (Single Source of Truth for POS-80 Animation & PNG Export)
+            rcpLogoImg: document.getElementById('rcpLogoImg'),
+            rcpLogoCircle: document.getElementById('rcpLogoCircle'),
             rcpClientName: document.getElementById('rcpClientName'),
             rcpClientAddress: document.getElementById('rcpClientAddress'),
             rcpOrderNum: document.getElementById('rcpOrderNum'),
@@ -3933,8 +4552,14 @@
             rcpDiscountVal: document.getElementById('rcpDiscountVal'),
             rcpGrandTotalVal: document.getElementById('rcpGrandTotalVal'),
             rcpInstallmentRow: document.getElementById('rcpInstallmentRow'),
+            rcpInstallmentLabel: document.getElementById('rcpInstallmentLabel'),
             rcpInstallmentVal: document.getElementById('rcpInstallmentVal'),
             rcpInstallmentNote: document.getElementById('rcpInstallmentNote'),
+            rcpDepositBlock: document.getElementById('rcpDepositBlock'),
+            rcpDepositLabel: document.getElementById('rcpDepositLabel'),
+            rcpDepositVal: document.getElementById('rcpDepositVal'),
+            rcpBalanceLabel: document.getElementById('rcpBalanceLabel'),
+            rcpBalanceVal: document.getElementById('rcpBalanceVal'),
             rcpSimBlock: document.getElementById('rcpSimBlock'),
             rcpSimOriginal: document.getElementById('rcpSimOriginal'),
             rcpSimDiscountLabel: document.getElementById('rcpSimDiscountLabel'),
@@ -3949,6 +4574,41 @@
 
             // Formal A4 Container
             a4PrintDocument: document.getElementById('a4PrintDocument'),
+
+            // Modals: Profile, Backup & Saved Items
+            profileModalBackdrop: document.getElementById('profileModalBackdrop'),
+            btnCloseProfileModal: document.getElementById('btnCloseProfileModal'),
+            btnCancelProfileModal: document.getElementById('btnCancelProfileModal'),
+            btnSaveProfileModal: document.getElementById('btnSaveProfileModal'),
+            btnApplyProfileToCurrent: document.getElementById('btnApplyProfileToCurrent'),
+            profileTechName: document.getElementById('profileTechName'),
+            profileCompanyName: document.getElementById('profileCompanyName'),
+            profilePhone: document.getElementById('profilePhone'),
+            profileDocument: document.getElementById('profileDocument'),
+            profileDefaultValidity: document.getElementById('profileDefaultValidity'),
+            profileDefaultObs: document.getElementById('profileDefaultObs'),
+            profileLogoPreview: document.getElementById('profileLogoPreview'),
+            profileLogoStatus: document.getElementById('profileLogoStatus'),
+            btnChooseProfileLogo: document.getElementById('btnChooseProfileLogo'),
+            btnRemoveProfileLogo: document.getElementById('btnRemoveProfileLogo'),
+            profileLogoInput: document.getElementById('profileLogoInput'),
+
+            backupModalBackdrop: document.getElementById('backupModalBackdrop'),
+            btnCloseBackupModal: document.getElementById('btnCloseBackupModal'),
+            btnDoneBackupModal: document.getElementById('btnDoneBackupModal'),
+            txtBackupProposalsCount: document.getElementById('txtBackupProposalsCount'),
+            txtBackupItemsCount: document.getElementById('txtBackupItemsCount'),
+            txtBackupProfileState: document.getElementById('txtBackupProfileState'),
+            btnExportBackupJson: document.getElementById('btnExportBackupJson'),
+            backupImportMode: document.getElementById('backupImportMode'),
+            btnTriggerImportBackup: document.getElementById('btnTriggerImportBackup'),
+            backupFileInput: document.getElementById('backupFileInput'),
+
+            savedItemsModalBackdrop: document.getElementById('savedItemsModalBackdrop'),
+            btnCloseSavedItemsModal: document.getElementById('btnCloseSavedItemsModal'),
+            btnDoneSavedItemsModal: document.getElementById('btnDoneSavedItemsModal'),
+            savedItemsSearch: document.getElementById('savedItemsSearch'),
+            savedItemsList: document.getElementById('savedItemsList'),
 
             // Confirm & Theme & Toast
             confirmModalBackdrop: document.getElementById('confirmModalBackdrop'),
@@ -4020,13 +4680,23 @@
             // 3. Final amount (never negative; card surcharge and PIX/cash discount are mutually exclusive)
             const finalCents = Math.max(0, baseCents + surchargeCents - pixCashDiscountCents);
 
-            // 4. Credit card installments (calculated from adjusted credit card total)
+            // 4. Deposit / Split Payment Terms ("Sinal / Entrada")
+            const rawDepPct = Number(proposal.depositPercent);
+            const depositPercent = Number.isFinite(rawDepPct) && rawDepPct >= 1 && rawDepPct <= 99
+                ? Math.min(99, Math.max(1, roundMoney(rawDepPct)))
+                : 0;
+            const depositActive = Boolean(proposal.depositEnabled) && depositPercent > 0 && depositPercent < 100 && finalCents > 0;
+            const depositCents = depositActive ? Math.round(finalCents * (depositPercent / 100)) : 0;
+            const balanceCents = depositActive ? (finalCents - depositCents) : finalCents;
+
+            // 5. Credit card installments (divides remaining balance when deposit is active so Sinal + Parcelas === finalTotal)
             const cardInstallments = clampInstallments(proposal.cardInstallments);
-            const installments = isCardPayment && finalCents > 0
-                ? computeInstallmentBreakdown(finalCents, cardInstallments)
+            const installmentBaseCents = depositActive ? balanceCents : finalCents;
+            const installments = isCardPayment && installmentBaseCents > 0
+                ? computeInstallmentBreakdown(installmentBaseCents, cardInstallments)
                 : null;
 
-            // 5. Optional PIX / Cash Discount Simulation (always calculated on original baseTotal;
+            // 6. Optional PIX / Cash Discount Simulation (always calculated on original baseTotal;
             // never modifies finalTotal; omitted when actual PIX/Cash discount is already applied)
             const simulatedDiscountPercent = Number.isFinite(Number(proposal.simulatedDiscountPercent)) && Number(proposal.simulatedDiscountPercent) > 0
                 ? Math.min(100, roundMoney(Number(proposal.simulatedDiscountPercent)))
@@ -4053,6 +4723,15 @@
                 pixCashDiscountPercent,
                 pixCashDiscountActive,
                 pixCashDiscountAmount: fromCents(pixCashDiscountCents),
+                depositPercent,
+                depositActive,
+                depositAmount: fromCents(depositCents),
+                balanceAmount: fromCents(balanceCents),
+                deposit: depositActive ? {
+                    percent: depositPercent,
+                    depositAmount: fromCents(depositCents),
+                    balanceAmount: fromCents(balanceCents)
+                } : null,
                 cardInstallments,
                 installments,
                 simulatedDiscountPercent,
@@ -4090,6 +4769,7 @@
                     showDiscountLine: totals.pixCashDiscountActive,
                     discountPercent: totals.pixCashDiscountPercent,
                     discountAmount: totals.pixCashDiscountAmount,
+                    deposit: totals.deposit,
                     installments: totals.installments,
                     simulation: totals.simulation,
                     finalTotal: totals.finalTotal
@@ -4110,6 +4790,7 @@
                     showDiscountLine: false,
                     discountPercent: 0,
                     discountAmount: 0,
+                    deposit: totals.deposit,
                     installments: totals.installments,
                     simulation: totals.simulation,
                     finalTotal: totals.finalTotal
@@ -4184,6 +4865,7 @@
                 showDiscountLine: false,
                 discountPercent: 0,
                 discountAmount: 0,
+                deposit: totals.deposit,
                 installments: totals.installments,
                 simulation: totals.simulation,
                 finalTotal: fromCents(productsCents + servicesCents)
@@ -4199,10 +4881,12 @@
         };
 
         const getTechnicianBlockInfo = () => {
-            const techName = proposal.technician.name.trim();
-            const company = proposal.technician.company.trim();
-            if (!techName && !company) return null;
-            return { techName, company };
+            const techName = String(proposal.technician?.name || '').trim();
+            const company = String(proposal.technician?.company || '').trim();
+            const phone = String(proposal.technician?.phone || '').trim();
+            const doc = String(proposal.technician?.document || '').trim();
+            if (!techName && !company && !phone && !doc) return null;
+            return { techName, company, phone, document: doc };
         };
 
         // --- Item Operations ---
@@ -4303,11 +4987,16 @@
                 : 'PIX QR Code';
             dom.technicianName.value = proposal.technician.name || '';
             dom.companyName.value = proposal.technician.company || '';
+            dom.technicianPhone.value = proposal.technician.phone || '';
+            dom.technicianDocument.value = proposal.technician.document || '';
             dom.cardInstallments.value = String(clampInstallments(proposal.cardInstallments));
             dom.cardSurchargePercent.value = proposal.cardSurchargePercent > 0 ? String(proposal.cardSurchargePercent) : '';
             dom.chkShowCardSurchargeExport.checked = Boolean(proposal.showCardSurchargeInExport);
             dom.pixCashDiscountPercent.value = proposal.pixCashDiscountPercent > 0 ? String(proposal.pixCashDiscountPercent) : '';
             dom.chkApplyPixCashDiscount.checked = Boolean(proposal.applyPixCashDiscount);
+            dom.chkEnableDeposit.checked = Boolean(proposal.depositEnabled);
+            dom.depositPercent.value = String(clampDepositPercent(proposal.depositPercent, 50));
+            dom.depositInputWrap.style.display = proposal.depositEnabled ? 'flex' : 'none';
             dom.simulatedDiscountPercent.value = proposal.simulatedDiscountPercent > 0 ? String(proposal.simulatedDiscountPercent) : '';
             dom.chkShowDiscountSimulation.checked = Boolean(proposal.showDiscountSimulation);
             dom.chkIncludeSignature.checked = Boolean(proposal.includeSignature);
@@ -4338,6 +5027,20 @@
                 `;
                 openBtn.addEventListener('click', () => selectProposalById(p.id));
 
+                const actionsWrap = document.createElement('div');
+                actionsWrap.className = 'sidebar-proposal-actions';
+
+                const dupBtn = document.createElement('button');
+                dupBtn.type = 'button';
+                dupBtn.className = 'sidebar-proposal-del sidebar-proposal-dup';
+                dupBtn.title = 'Duplicar proposta';
+                dupBtn.setAttribute('aria-label', `Duplicar ${label}`);
+                dupBtn.innerHTML = '<svg class="icon" style="width:0.76rem;height:0.76rem;" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect width="13" height="13" x="9" y="9" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
+                dupBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    duplicateProposalById(p.id);
+                });
+
                 const delBtn = document.createElement('button');
                 delBtn.type = 'button';
                 delBtn.className = 'sidebar-proposal-del';
@@ -4349,8 +5052,10 @@
                     requestDeleteProposal(p.id);
                 });
 
+                actionsWrap.appendChild(dupBtn);
+                actionsWrap.appendChild(delBtn);
                 item.appendChild(openBtn);
-                item.appendChild(delBtn);
+                item.appendChild(actionsWrap);
                 container.appendChild(item);
             });
         };
@@ -4397,6 +5102,42 @@
             updateUI();
             dom.clientName.focus();
             showToast(`Nova proposta ${getEffectiveProposalCode()} criada.`);
+        };
+
+        const duplicateProposalById = (id = activeProposalId) => {
+            const source = proposals.find(p => p.id === id) || proposal;
+            if (!source) return;
+            saveProposalsToStorage();
+            proposalSeq += 1;
+            editingItemId = null;
+            undoItemsSnapshot = null;
+
+            const copy = serializeProposal(source);
+            copy.id = generateProposalUid();
+            copy.code = defaultProposalCode(proposalSeq);
+            copy.date = getTodayIsoDate();
+            const baseClient = String(copy.client?.name || '').trim();
+            if (baseClient) {
+                copy.client.name = baseClient.endsWith('(Cópia)') ? baseClient : `${baseClient} (Cópia)`;
+            }
+            copy.items = copy.items.map((it, idx) => ({ ...it, id: idx + 1 }));
+
+            proposals.unshift(copy);
+            proposal = copy;
+            activeProposalId = copy.id;
+            nextItemId = computeNextItemId(copy);
+
+            dom.itemDescription.value = '';
+            dom.itemQuantity.value = '1';
+            dom.itemUnitPrice.value = '';
+            syncInputsFromProposal();
+            updateBuilderPreview();
+            setPrinterLifecycle('completed');
+            closeMobileSidebar();
+            updateUI();
+            dom.clientName.focus();
+            dom.clientName.select();
+            showToast(`Proposta duplicada como ${getEffectiveProposalCode()}.`);
         };
 
         const deleteProposalById = (id) => {
@@ -4488,9 +5229,14 @@
                         </td>
                         <td data-label="Subtotal" class="subtotal-cell">${formatCurrency(item.subtotal)}</td>
                         <td data-label="Ações">
-                            <button type="button" class="btn btn-danger-ghost" onclick="removeItem(${item.id})" title="Remover">
-                                <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
-                            </button>
+                            <div class="table-row-actions">
+                                <button type="button" class="btn btn-fav-ghost" onclick="saveItemToFavorites(${item.id})" title="Salvar nos meus itens favoritos" aria-label="Salvar nos favoritos">
+                                    <svg class="icon" style="width:0.9rem;height:0.9rem;" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                                </button>
+                                <button type="button" class="btn btn-danger-ghost" onclick="removeItem(${item.id})" title="Remover" aria-label="Remover item">
+                                    <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
+                                </button>
+                            </div>
                         </td>
                     `;
                     dom.tableBody.appendChild(tr);
@@ -4516,6 +5262,7 @@
             // Context-aware visibility of payment method controls
             dom.paymentCardControls.style.display = totals.isCardPayment ? 'flex' : 'none';
             dom.paymentCashDiscountControls.style.display = totals.isPixOrCash ? 'flex' : 'none';
+            dom.depositInputWrap.style.display = proposal.depositEnabled ? 'flex' : 'none';
 
             // KPIs
             dom.kpiProductsTotal.textContent = fmtProd;
@@ -4560,11 +5307,23 @@
 
             if (totals.installments) {
                 dom.rowSummaryInstallment.style.display = 'flex';
+                dom.txtSummaryInstallmentLabel.textContent = totals.depositActive ? 'Parcelamento (saldo)' : 'Parcelamento';
                 dom.txtSummaryInstallment.textContent = totals.installments.hasRoundingDiff
                     ? `${totals.installments.count}× de ${formatCurrency(totals.installments.regularAmount)} (última: ${formatCurrency(totals.installments.finalAmount)})`
                     : `${totals.installments.count}× de ${formatCurrency(totals.installments.regularAmount)}`;
             } else {
                 dom.rowSummaryInstallment.style.display = 'none';
+            }
+
+            if (totals.depositActive) {
+                dom.rowSummaryDeposit.style.display = 'flex';
+                dom.txtSummaryDepositLabel.textContent = `Sinal na aprovação (${formatPercent(totals.depositPercent)})`;
+                dom.txtSummaryDepositVal.textContent = formatCurrency(totals.depositAmount);
+                dom.rowSummaryBalance.style.display = 'flex';
+                dom.txtSummaryBalanceVal.textContent = formatCurrency(totals.balanceAmount);
+            } else {
+                dom.rowSummaryDeposit.style.display = 'none';
+                dom.rowSummaryBalance.style.display = 'none';
             }
 
             // Section 5: Unified Payment Conditions live preview panel
@@ -4591,10 +5350,14 @@
 
                 if (totals.installments) {
                     dom.rowPaymentInstallment.style.display = 'flex';
+                    dom.txtPaymentInstallmentLabel.textContent = totals.depositActive ? 'Parcelamento (saldo)' : 'Parcelamento';
                     dom.txtPaymentInstallment.textContent = `${totals.installments.count}× de ${formatCurrency(totals.installments.regularAmount)}`;
                     if (totals.installments.hasRoundingDiff) {
+                        const reconciledFmt = formatCurrency(totals.installments.reconciledSum);
                         dom.txtPaymentInstallmentNote.style.display = 'block';
-                        dom.txtPaymentInstallmentNote.textContent = `Última parcela ajustada para ${formatCurrency(totals.installments.finalAmount)} (soma exata: ${fmtFinal}).`;
+                        dom.txtPaymentInstallmentNote.textContent = totals.depositActive
+                            ? `Última parcela ajustada para ${formatCurrency(totals.installments.finalAmount)} (soma exata do saldo: ${reconciledFmt}).`
+                            : `Última parcela ajustada para ${formatCurrency(totals.installments.finalAmount)} (soma exata: ${reconciledFmt}).`;
                     } else {
                         dom.txtPaymentInstallmentNote.style.display = 'none';
                     }
@@ -4622,6 +5385,16 @@
                     dom.badgePaymentCondition.className = 'card-badge is-neutral';
                     dom.txtPaymentStatus.textContent = `Pagamento selecionado: ${proposal.paymentMethod}.`;
                 }
+            }
+
+            // Deposit / Split Payment live preview
+            if (totals.depositActive) {
+                dom.paymentDepositPreviewBox.style.display = 'flex';
+                dom.txtPaymentDepositLabel.textContent = `Sinal na aprovação (${formatPercent(totals.depositPercent)})`;
+                dom.txtPaymentDepositAmount.textContent = formatCurrency(totals.depositAmount);
+                dom.txtPaymentBalanceAmount.textContent = formatCurrency(totals.balanceAmount);
+            } else {
+                dom.paymentDepositPreviewBox.style.display = 'none';
             }
 
             // Optional PIX / Cash Discount Simulation live preview
@@ -4764,6 +5537,16 @@
             const paymentUpper = proposal.paymentMethod.toUpperCase();
             const valDays = Number(proposal.validityDays) || 0;
 
+            if (technicianProfile.logoDataUrl) {
+                dom.rcpLogoImg.src = technicianProfile.logoDataUrl;
+                dom.rcpLogoImg.style.display = 'block';
+                dom.rcpLogoCircle.style.display = 'none';
+            } else {
+                dom.rcpLogoImg.removeAttribute('src');
+                dom.rcpLogoImg.style.display = 'none';
+                dom.rcpLogoCircle.style.display = 'inline-flex';
+            }
+
             const effectiveCode = getEffectiveProposalCode();
             dom.rcpOrderNum.textContent = effectiveCode;
             dom.rcpTimestamp.textContent = formatDateBr(proposal.date);
@@ -4851,6 +5634,7 @@
 
             if (view.installments) {
                 dom.rcpInstallmentRow.style.display = 'flex';
+                dom.rcpInstallmentLabel.textContent = view.deposit ? 'PARCELAMENTO (SALDO)' : 'PARCELAMENTO';
                 dom.rcpInstallmentVal.textContent = `${view.installments.count}× de ${formatCurrency(view.installments.regularAmount)}`;
                 if (view.installments.hasRoundingDiff) {
                     dom.rcpInstallmentNote.style.display = 'block';
@@ -4861,9 +5645,24 @@
                 }
             } else {
                 dom.rcpInstallmentRow.style.display = 'none';
+                dom.rcpInstallmentLabel.textContent = '';
                 dom.rcpInstallmentVal.textContent = '';
                 dom.rcpInstallmentNote.style.display = 'none';
                 dom.rcpInstallmentNote.textContent = '';
+            }
+
+            if (view.deposit) {
+                dom.rcpDepositBlock.style.display = 'flex';
+                dom.rcpDepositLabel.textContent = `SINAL NA APROVAÇÃO (${formatPercent(view.deposit.percent)})`;
+                dom.rcpDepositVal.textContent = formatCurrency(view.deposit.depositAmount);
+                dom.rcpBalanceLabel.textContent = 'SALDO NA CONCLUSÃO';
+                dom.rcpBalanceVal.textContent = formatCurrency(view.deposit.balanceAmount);
+            } else {
+                dom.rcpDepositBlock.style.display = 'none';
+                dom.rcpDepositLabel.textContent = '';
+                dom.rcpDepositVal.textContent = '';
+                dom.rcpBalanceLabel.textContent = '';
+                dom.rcpBalanceVal.textContent = '';
             }
 
             if (view.simulation) {
@@ -4895,12 +5694,19 @@
                     html += `<div class="rcp-tech-person">Técnico: ${escapeHtml(tech.techName)}</div>`;
                 } else if (tech.company) {
                     html += `<div class="rcp-tech-company">${escapeHtml(tech.company)}</div>`;
-                } else {
+                } else if (tech.techName) {
                     html += `<div class="rcp-tech-company">${escapeHtml(tech.techName)}</div>`;
+                }
+                if (tech.phone) {
+                    html += `<div class="rcp-tech-person">Tel: ${escapeHtml(tech.phone)}</div>`;
+                }
+                if (tech.document) {
+                    html += `<div class="rcp-tech-person">CPF/CNPJ: ${escapeHtml(tech.document)}</div>`;
                 }
                 dom.rcpTechBlock.innerHTML = html;
                 dom.rcpTechBlock.style.display = 'flex';
             } else {
+                dom.rcpTechBlock.innerHTML = '';
                 dom.rcpTechBlock.style.display = 'none';
             }
 
@@ -5171,9 +5977,22 @@
 
             const installmentHtml = view.installments
                 ? `<div class="a4-totals-row installment">
-                        <span>Parcelamento</span>
+                        <span>${view.deposit ? 'Parcelamento (saldo)' : 'Parcelamento'}</span>
                         <strong>${view.installments.count}× de ${formatCurrency(view.installments.regularAmount)}</strong>
                    </div>${view.installments.hasRoundingDiff ? `<div class="a4-installment-note">Última parcela: ${formatCurrency(view.installments.finalAmount)}</div>` : ''}`
+                : '';
+
+            const depositHtml = view.deposit
+                ? `<div class="a4-deposit-block">
+                        <div class="a4-deposit-row">
+                            <span>Sinal na aprovação (${formatPercent(view.deposit.percent)})</span>
+                            <strong>${formatCurrency(view.deposit.depositAmount)}</strong>
+                        </div>
+                        <div class="a4-deposit-row">
+                            <span>Saldo na conclusão</span>
+                            <strong>${formatCurrency(view.deposit.balanceAmount)}</strong>
+                        </div>
+                   </div>`
                 : '';
 
             const simHtml = view.simulation
@@ -5211,13 +6030,23 @@
                     techHtml += `<div class="a4-tech-person">Técnico Responsável: ${escapeHtml(tech.techName)}</div>`;
                 } else if (tech.company) {
                     techHtml += `<div class="a4-tech-company">${escapeHtml(tech.company)}</div>`;
-                } else {
+                } else if (tech.techName) {
                     techHtml += `<div class="a4-tech-company">${escapeHtml(tech.techName)}</div>`;
+                }
+                const contactLines = [];
+                if (tech.phone) contactLines.push(`Telefone / WhatsApp: ${escapeHtml(tech.phone)}`);
+                if (tech.document) contactLines.push(`CPF / CNPJ: ${escapeHtml(tech.document)}`);
+                if (contactLines.length > 0) {
+                    techHtml += `<div class="a4-tech-person">${contactLines.join(' &nbsp;•&nbsp; ')}</div>`;
                 }
                 techHtml += `</div>`;
             }
 
-            const contractorLabel = tech ? (tech.company || tech.techName) : 'Responsável Técnico';
+            const a4LogoHtml = technicianProfile.logoDataUrl
+                ? `<img class="a4-logo-img" src="${escapeHtml(technicianProfile.logoDataUrl)}" alt="Logotipo">`
+                : '';
+
+            const contractorLabel = tech ? (tech.company || tech.techName || 'Responsável Técnico') : 'Responsável Técnico';
             const signatureHtml = proposal.includeSignature
                 ? `<div class="a4-signatures a4-keep-together">
                         <div class="a4-sig-line">
@@ -5233,9 +6062,12 @@
 
             dom.a4PrintDocument.innerHTML = `
                 <header class="a4-header">
-                    <div>
-                        <div class="a4-doc-title">Proposta de Serviço</div>
-                        <div class="a4-doc-code">${escapeHtml(effectiveCode)}</div>
+                    <div class="a4-header-brand">
+                        ${a4LogoHtml}
+                        <div>
+                            <div class="a4-doc-title">Proposta de Serviço</div>
+                            <div class="a4-doc-code">${escapeHtml(effectiveCode)}</div>
+                        </div>
                     </div>
                     <div class="a4-meta-box">
                         <div><strong>Data:</strong> ${formatDateBr(proposal.date)}</div>
@@ -5263,6 +6095,7 @@
                             <strong>${escapeHtml(proposal.paymentMethod)}</strong>
                         </div>
                         ${installmentHtml}
+                        ${depositHtml}
                     </div>
                 </div>
 
@@ -5522,6 +6355,33 @@
             syncPaymentOutputs();
         });
 
+        // Deposit / Split Payment Terms ("Sinal / Entrada")
+        dom.chkEnableDeposit.addEventListener('change', () => {
+            proposal.depositEnabled = dom.chkEnableDeposit.checked;
+            if (proposal.depositEnabled && (!Number.isFinite(Number(proposal.depositPercent)) || Number(proposal.depositPercent) < 1 || Number(proposal.depositPercent) > 99)) {
+                proposal.depositPercent = 50;
+                dom.depositPercent.value = '50';
+            }
+            syncPaymentOutputs();
+        });
+        dom.depositPercent.addEventListener('input', () => {
+            const rawStr = String(dom.depositPercent.value || '').trim();
+            if (!rawStr) {
+                proposal.depositPercent = 0;
+                syncPaymentOutputs();
+                return;
+            }
+            const raw = parseFloat(rawStr.replace(',', '.'));
+            proposal.depositPercent = Number.isFinite(raw) && raw >= 1 && raw <= 99 ? roundMoney(raw) : 0;
+            syncPaymentOutputs();
+        });
+        dom.depositPercent.addEventListener('blur', () => {
+            const clamped = clampDepositPercent(dom.depositPercent.value, 50);
+            proposal.depositPercent = clamped;
+            dom.depositPercent.value = String(clamped);
+            syncPaymentOutputs();
+        });
+
         // Optional PIX / Cash Discount Simulation Controls
         dom.chkShowDiscountSimulation.addEventListener('change', () => {
             proposal.showDiscountSimulation = dom.chkShowDiscountSimulation.checked;
@@ -5534,17 +6394,490 @@
         });
 
         // Technician / Company Identification (Auto-saved to localStorage)
-        dom.technicianName.addEventListener('input', () => {
-            proposal.technician.name = dom.technicianName.value;
+        const syncTechnicianOutputs = () => {
             renderThermalPreview();
             renderFormalA4Document();
             saveProposalsToStorage();
+        };
+        dom.technicianName.addEventListener('input', () => {
+            proposal.technician.name = dom.technicianName.value;
+            syncTechnicianOutputs();
         });
         dom.companyName.addEventListener('input', () => {
             proposal.technician.company = dom.companyName.value;
+            syncTechnicianOutputs();
+        });
+        dom.technicianPhone.addEventListener('input', () => {
+            proposal.technician.phone = dom.technicianPhone.value;
+            syncTechnicianOutputs();
+        });
+        dom.technicianDocument.addEventListener('input', () => {
+            proposal.technician.document = dom.technicianDocument.value;
+            syncTechnicianOutputs();
+        });
+
+        // ==========================================================================
+        // FEATURE 1: PERSISTENT TECHNICIAN PROFILE & DEFAULT TERMS (+ LOCAL LOGO)
+        // ==========================================================================
+        const compressLogoImageFile = (file) => new Promise((resolve, reject) => {
+            if (!file || !file.type || !file.type.startsWith('image/')) {
+                reject(new Error('Arquivo de imagem inválido.'));
+                return;
+            }
+            const reader = new FileReader();
+            reader.onload = () => {
+                const img = new Image();
+                img.onload = () => {
+                    try {
+                        const maxW = 220;
+                        const maxH = 80;
+                        const ratio = Math.min(1, maxW / img.width, maxH / img.height);
+                        const w = Math.max(1, Math.round(img.width * ratio));
+                        const h = Math.max(1, Math.round(img.height * ratio));
+                        const canvas = document.createElement('canvas');
+                        canvas.width = w;
+                        canvas.height = h;
+                        const ctx = canvas.getContext('2d');
+                        ctx.clearRect(0, 0, w, h);
+                        ctx.drawImage(img, 0, 0, w, h);
+                        const dataUrl = canvas.toDataURL('image/png');
+                        if (!dataUrl || !dataUrl.startsWith('data:image/')) {
+                            reject(new Error('Falha ao processar logotipo.'));
+                            return;
+                        }
+                        resolve(dataUrl);
+                    } catch (err) {
+                        reject(err);
+                    }
+                };
+                img.onerror = () => reject(new Error('Não foi possível ler a imagem.'));
+                img.src = reader.result;
+            };
+            reader.onerror = () => reject(new Error('Falha ao carregar arquivo.'));
+            reader.readAsDataURL(file);
+        });
+
+        const renderProfileLogoPreview = (dataUrl) => {
+            if (dataUrl && dataUrl.startsWith('data:image/')) {
+                dom.profileLogoPreview.src = dataUrl;
+                dom.profileLogoPreview.style.display = 'block';
+                dom.btnRemoveProfileLogo.style.display = 'inline-flex';
+                dom.profileLogoStatus.textContent = 'Logotipo carregado';
+            } else {
+                dom.profileLogoPreview.removeAttribute('src');
+                dom.profileLogoPreview.style.display = 'none';
+                dom.btnRemoveProfileLogo.style.display = 'none';
+                dom.profileLogoStatus.textContent = 'Nenhum logotipo definido';
+            }
+        };
+
+        const openProfileModal = () => {
+            closeMobileSidebar();
+            dom.profileTechName.value = technicianProfile.name || '';
+            dom.profileCompanyName.value = technicianProfile.company || '';
+            dom.profilePhone.value = technicianProfile.phone || '';
+            dom.profileDocument.value = technicianProfile.document || '';
+            dom.profileDefaultValidity.value = String(technicianProfile.defaultValidityDays ?? 7);
+            dom.profileDefaultObs.value = technicianProfile.defaultObservations || '';
+            profileDraftLogo = technicianProfile.logoDataUrl || '';
+            renderProfileLogoPreview(profileDraftLogo);
+            dom.profileModalBackdrop.classList.add('show');
+            dom.profileModalBackdrop.setAttribute('aria-hidden', 'false');
+            dom.profileTechName.focus();
+        };
+
+        const closeProfileModal = () => {
+            dom.profileModalBackdrop.classList.remove('show');
+            dom.profileModalBackdrop.setAttribute('aria-hidden', 'true');
+            dom.profileLogoInput.value = '';
+        };
+
+        const readProfileFormValues = () => normalizeProfile({
+            name: dom.profileTechName.value,
+            company: dom.profileCompanyName.value,
+            phone: dom.profilePhone.value,
+            document: dom.profileDocument.value,
+            defaultValidityDays: Number(dom.profileDefaultValidity.value),
+            defaultObservations: dom.profileDefaultObs.value,
+            logoDataUrl: profileDraftLogo
+        });
+
+        const applyProfileToProposal = (sourceProfile, includeDefaults = false) => {
+            proposal.technician.name = sourceProfile.name || '';
+            proposal.technician.company = sourceProfile.company || '';
+            proposal.technician.phone = sourceProfile.phone || '';
+            proposal.technician.document = sourceProfile.document || '';
+            if (includeDefaults) {
+                proposal.validityDays = sourceProfile.defaultValidityDays;
+                if (sourceProfile.defaultObservations.trim()) {
+                    proposal.observations = sourceProfile.defaultObservations;
+                }
+            } else if (!proposal.observations.trim() && sourceProfile.defaultObservations.trim()) {
+                proposal.observations = sourceProfile.defaultObservations;
+            }
+            syncInputsFromProposal();
+            updateUI();
+        };
+
+        dom.btnOpenProfileModal.addEventListener('click', openProfileModal);
+        dom.btnCloseProfileModal.addEventListener('click', closeProfileModal);
+        dom.btnCancelProfileModal.addEventListener('click', closeProfileModal);
+        dom.profileModalBackdrop.addEventListener('click', (e) => {
+            if (e.target === dom.profileModalBackdrop) closeProfileModal();
+        });
+        dom.btnChooseProfileLogo.addEventListener('click', () => dom.profileLogoInput.click());
+        dom.profileLogoInput.addEventListener('change', async () => {
+            const file = dom.profileLogoInput.files && dom.profileLogoInput.files[0];
+            if (!file) return;
+            try {
+                profileDraftLogo = await compressLogoImageFile(file);
+                renderProfileLogoPreview(profileDraftLogo);
+                showToast('Logotipo carregado. Salve o perfil para aplicar.');
+            } catch (err) {
+                showToast('Não foi possível carregar o logotipo.', true);
+            } finally {
+                dom.profileLogoInput.value = '';
+            }
+        });
+        dom.btnRemoveProfileLogo.addEventListener('click', () => {
+            profileDraftLogo = '';
+            renderProfileLogoPreview('');
+        });
+        dom.btnSaveProfileModal.addEventListener('click', () => {
+            technicianProfile = readProfileFormValues();
+            saveProfileToStorage();
             renderThermalPreview();
             renderFormalA4Document();
-            saveProposalsToStorage();
+            closeProfileModal();
+            showToast('Perfil e padrões salvos.');
+        });
+        dom.btnApplyProfileToCurrent.addEventListener('click', () => {
+            technicianProfile = readProfileFormValues();
+            saveProfileToStorage();
+            applyProfileToProposal(technicianProfile, true);
+            closeProfileModal();
+            showToast('Perfil salvo e aplicado na proposta atual.');
+        });
+        dom.btnFillFromProfile.addEventListener('click', () => {
+            if (!isProfileConfigured(technicianProfile)) {
+                openProfileModal();
+                showToast('Configure seu perfil para preencher automaticamente.', true);
+                return;
+            }
+            applyProfileToProposal(technicianProfile, false);
+            showToast('Dados do perfil aplicados na proposta.');
+        });
+
+        // ==========================================================================
+        // FEATURE 4: PERSONAL REUSABLE ITEMS ("MEUS ITENS FREQUENTES")
+        // ==========================================================================
+        const updateSavedItemsBadge = () => {
+            if (dom.badgeSavedItemsCount) {
+                dom.badgeSavedItemsCount.textContent = `(${savedItems.length})`;
+            }
+        };
+
+        const addOrUpdateSavedItem = (type, description, unitPrice) => {
+            const cleanDesc = String(description || '').trim();
+            const price = parseFloat(String(unitPrice).replace(',', '.'));
+            if (!cleanDesc || !Number.isFinite(price) || price < 0) {
+                showToast('Informe descrição e preço unitário válidos para salvar.', true);
+                return false;
+            }
+            const cleanType = type === 'service' ? 'service' : 'product';
+            const cleanPrice = roundMoney(price);
+            const existing = savedItems.find(
+                it => it.type === cleanType && it.description.toLowerCase() === cleanDesc.toLowerCase()
+            );
+            if (existing) {
+                existing.unitPrice = cleanPrice;
+                existing.description = cleanDesc;
+                saveSavedItemsToStorage();
+                updateSavedItemsBadge();
+                if (dom.savedItemsModalBackdrop.classList.contains('show')) renderSavedItemsModal();
+                showToast('Item atualizado nos seus favoritos.');
+                return true;
+            }
+            savedItems.unshift({
+                id: generateSavedItemUid(),
+                type: cleanType,
+                description: cleanDesc,
+                unitPrice: cleanPrice
+            });
+            saveSavedItemsToStorage();
+            updateSavedItemsBadge();
+            if (dom.savedItemsModalBackdrop.classList.contains('show')) renderSavedItemsModal();
+            showToast('Item salvo nos seus favoritos.');
+            return true;
+        };
+
+        const saveItemToFavorites = (itemId) => {
+            const item = proposal.items.find(it => it.id === itemId);
+            if (!item) return;
+            addOrUpdateSavedItem(item.type, item.description, item.unitPrice);
+        };
+
+        const deleteSavedItem = (favId) => {
+            savedItems = savedItems.filter(it => it.id !== favId);
+            saveSavedItemsToStorage();
+            updateSavedItemsBadge();
+            renderSavedItemsModal();
+            showToast('Item removido dos favoritos.');
+        };
+
+        const insertSavedItemIntoProposal = (favId) => {
+            const item = savedItems.find(it => it.id === favId);
+            if (!item) return;
+            addItem(item.type, item.description, 1, item.unitPrice);
+            showToast('Item inserido na proposta.');
+        };
+
+        const renderSavedItemsModal = () => {
+            const container = dom.savedItemsList;
+            if (!container) return;
+            const query = String(dom.savedItemsSearch.value || '').trim().toLowerCase();
+            const filtered = savedItems.filter(it => {
+                if (activeFavFilter !== 'all' && it.type !== activeFavFilter) return false;
+                if (query && !it.description.toLowerCase().includes(query)) return false;
+                return true;
+            });
+
+            container.innerHTML = '';
+            if (filtered.length === 0) {
+                const empty = document.createElement('div');
+                empty.className = 'empty-state';
+                empty.style.padding = '24px 12px';
+                empty.textContent = savedItems.length === 0
+                    ? 'Nenhum item salvo ainda. Salve materiais ou serviços frequentes para reutilizar em 1 clique.'
+                    : 'Nenhum item encontrado para este filtro.';
+                container.appendChild(empty);
+                return;
+            }
+
+            filtered.forEach(it => {
+                const isService = it.type === 'service';
+                const row = document.createElement('div');
+                row.className = 'saved-item-row';
+                row.innerHTML = `
+                    <div class="saved-item-info">
+                        <div class="saved-item-desc">${escapeHtml(it.description)}</div>
+                        <div class="saved-item-meta">
+                            <span class="card-badge${isService ? ' is-service' : ''}">${isService ? 'Serviço' : 'Material'}</span>
+                            <strong>${formatCurrency(it.unitPrice)}</strong>
+                        </div>
+                    </div>
+                    <div class="saved-item-actions">
+                        <button type="button" class="btn btn-primary btn-sm" data-insert-fav="${escapeHtml(it.id)}">Inserir</button>
+                        <button type="button" class="btn btn-danger-ghost" data-del-fav="${escapeHtml(it.id)}" title="Remover favorito" aria-label="Remover favorito">
+                            <svg class="icon" style="width:0.88rem;height:0.88rem;" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+                        </button>
+                    </div>
+                `;
+                row.querySelector('[data-insert-fav]').addEventListener('click', () => insertSavedItemIntoProposal(it.id));
+                row.querySelector('[data-del-fav]').addEventListener('click', () => deleteSavedItem(it.id));
+                container.appendChild(row);
+            });
+        };
+
+        const openSavedItemsModal = () => {
+            dom.savedItemsSearch.value = '';
+            renderSavedItemsModal();
+            dom.savedItemsModalBackdrop.classList.add('show');
+            dom.savedItemsModalBackdrop.setAttribute('aria-hidden', 'false');
+            dom.savedItemsSearch.focus();
+        };
+
+        const closeSavedItemsModal = () => {
+            dom.savedItemsModalBackdrop.classList.remove('show');
+            dom.savedItemsModalBackdrop.setAttribute('aria-hidden', 'true');
+        };
+
+        dom.btnSaveDraftFavorite.addEventListener('click', () => {
+            addOrUpdateSavedItem(activeItemType, dom.itemDescription.value, dom.itemUnitPrice.value);
+        });
+        dom.btnOpenSavedItemsModal.addEventListener('click', openSavedItemsModal);
+        dom.btnCloseSavedItemsModal.addEventListener('click', closeSavedItemsModal);
+        dom.btnDoneSavedItemsModal.addEventListener('click', closeSavedItemsModal);
+        dom.savedItemsModalBackdrop.addEventListener('click', (e) => {
+            if (e.target === dom.savedItemsModalBackdrop) closeSavedItemsModal();
+        });
+        dom.savedItemsSearch.addEventListener('input', renderSavedItemsModal);
+        document.querySelectorAll('.export-tab[data-fav-filter]').forEach(tab => {
+            tab.addEventListener('click', () => {
+                document.querySelectorAll('.export-tab[data-fav-filter]').forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+                activeFavFilter = tab.dataset.favFilter || 'all';
+                renderSavedItemsModal();
+            });
+        });
+
+        // ==========================================================================
+        // FEATURE 3: LOCAL BACKUP & RESTORE (JSON EXPORT / IMPORT)
+        // ==========================================================================
+        const buildBackupPayload = () => ({
+            app: 'orcamentos-trendly',
+            version: 2,
+            exportedAt: new Date().toISOString(),
+            seq: proposalSeq,
+            activeProposalId,
+            proposals: proposals.map(serializeProposal),
+            profile: normalizeProfile(technicianProfile),
+            savedItems: savedItems.map(it => ({
+                id: it.id,
+                type: it.type,
+                description: it.description,
+                unitPrice: roundMoney(it.unitPrice)
+            }))
+        });
+
+        const updateBackupModalStats = () => {
+            dom.txtBackupProposalsCount.textContent = String(proposals.length);
+            dom.txtBackupItemsCount.textContent = String(savedItems.length);
+            dom.txtBackupProfileState.textContent = isProfileConfigured(technicianProfile) ? 'Configurado' : 'Não configurado';
+        };
+
+        const openBackupModal = () => {
+            closeMobileSidebar();
+            updateBackupModalStats();
+            dom.backupModalBackdrop.classList.add('show');
+            dom.backupModalBackdrop.setAttribute('aria-hidden', 'false');
+        };
+
+        const closeBackupModal = () => {
+            dom.backupModalBackdrop.classList.remove('show');
+            dom.backupModalBackdrop.setAttribute('aria-hidden', 'true');
+            dom.backupFileInput.value = '';
+        };
+
+        const exportBackupJson = () => {
+            try {
+                const payload = buildBackupPayload();
+                const jsonStr = JSON.stringify(payload, null, 2);
+                const blob = new Blob([jsonStr], { type: 'application/json;charset=utf-8' });
+                const url = URL.createObjectURL(blob);
+                const dateSlug = formatDateBr(getTodayIsoDate()).replace(/\//g, '-');
+                const link = document.createElement('a');
+                link.href = url;
+                link.download = `orcamentos-backup-${dateSlug}.json`;
+                document.body.appendChild(link);
+                link.click();
+                link.remove();
+                window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+                showToast('Backup JSON exportado.');
+                return payload;
+            } catch (err) {
+                showToast('Não foi possível exportar o backup.', true);
+                return null;
+            }
+        };
+
+        const importBackupJsonText = (jsonText, mode = 'merge') => {
+            try {
+                const parsed = JSON.parse(String(jsonText || ''));
+                if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed) || !Array.isArray(parsed.proposals)) {
+                    showToast('Arquivo de backup inválido ou corrompido.', true);
+                    return false;
+                }
+
+                const seenProposalIds = new Set();
+                const incomingProposals = parsed.proposals
+                    .map((rawP, idx) => normalizeProposalRecord(rawP, idx + 1, seenProposalIds))
+                    .filter(Boolean);
+
+                const seenFavIds = new Set();
+                const incomingSavedItems = Array.isArray(parsed.savedItems)
+                    ? parsed.savedItems.map(it => normalizeSavedItem(it, seenFavIds)).filter(Boolean)
+                    : [];
+
+                const hasIncomingProfile = parsed.profile && typeof parsed.profile === 'object' && !Array.isArray(parsed.profile);
+                const incomingProfile = hasIncomingProfile ? normalizeProfile(parsed.profile) : null;
+                const incomingSeq = parseInt(parsed.seq, 10);
+
+                if (mode === 'replace') {
+                    technicianProfile = incomingProfile ? incomingProfile : { ...DEFAULT_TECHNICIAN_PROFILE };
+                    savedItems = incomingSavedItems;
+                    proposalSeq = Math.max(1, Number.isFinite(incomingSeq) ? incomingSeq : incomingProposals.length);
+                    proposals = incomingProposals.length > 0 ? incomingProposals : [createEmptyProposal(proposalSeq)];
+                    const targetActive = proposals.find(p => p.id === parsed.activeProposalId) || proposals[0];
+                    proposal = targetActive;
+                    activeProposalId = targetActive.id;
+                    nextItemId = computeNextItemId(proposal);
+                } else {
+                    // Merge mode: preserve existing data and add non-duplicate proposals & saved items
+                    const existingIds = new Set(proposals.map(p => p.id));
+                    let addedProposals = 0;
+                    incomingProposals.forEach(p => {
+                        if (!existingIds.has(p.id)) {
+                            proposals.push(p);
+                            existingIds.add(p.id);
+                            addedProposals += 1;
+                        }
+                    });
+                    if (Number.isFinite(incomingSeq) && incomingSeq > proposalSeq) {
+                        proposalSeq = incomingSeq;
+                    }
+                    proposalSeq = Math.max(proposalSeq, proposals.length);
+
+                    const existingFavKeys = new Set(savedItems.map(it => `${it.type}|${it.description.toLowerCase()}`));
+                    incomingSavedItems.forEach(it => {
+                        const key = `${it.type}|${it.description.toLowerCase()}`;
+                        if (!existingFavKeys.has(key)) {
+                            savedItems.push(it);
+                            existingFavKeys.add(key);
+                        }
+                    });
+
+                    if (incomingProfile) {
+                        if (!technicianProfile.name.trim() && incomingProfile.name.trim()) technicianProfile.name = incomingProfile.name;
+                        if (!technicianProfile.company.trim() && incomingProfile.company.trim()) technicianProfile.company = incomingProfile.company;
+                        if (!technicianProfile.phone.trim() && incomingProfile.phone.trim()) technicianProfile.phone = incomingProfile.phone;
+                        if (!technicianProfile.document.trim() && incomingProfile.document.trim()) technicianProfile.document = incomingProfile.document;
+                        if (!technicianProfile.defaultObservations.trim() && incomingProfile.defaultObservations.trim()) technicianProfile.defaultObservations = incomingProfile.defaultObservations;
+                        if (!technicianProfile.logoDataUrl && incomingProfile.logoDataUrl) technicianProfile.logoDataUrl = incomingProfile.logoDataUrl;
+                    }
+                }
+
+                editingItemId = null;
+                undoItemsSnapshot = null;
+                saveProfileToStorage();
+                saveSavedItemsToStorage();
+                saveProposalsToStorage();
+                updateSavedItemsBadge();
+                syncInputsFromProposal();
+                updateBuilderPreview();
+                setPrinterLifecycle('completed');
+                updateUI();
+                updateBackupModalStats();
+                showToast(mode === 'replace' ? 'Backup restaurado (substituição completa).' : 'Backup mesclado com sucesso.');
+                return true;
+            } catch (err) {
+                showToast('Arquivo de backup inválido ou corrompido.', true);
+                return false;
+            }
+        };
+
+        dom.btnOpenBackupModal.addEventListener('click', openBackupModal);
+        dom.btnCloseBackupModal.addEventListener('click', closeBackupModal);
+        dom.btnDoneBackupModal.addEventListener('click', closeBackupModal);
+        dom.backupModalBackdrop.addEventListener('click', (e) => {
+            if (e.target === dom.backupModalBackdrop) closeBackupModal();
+        });
+        dom.btnExportBackupJson.addEventListener('click', exportBackupJson);
+        dom.btnTriggerImportBackup.addEventListener('click', () => dom.backupFileInput.click());
+        dom.backupFileInput.addEventListener('change', () => {
+            const file = dom.backupFileInput.files && dom.backupFileInput.files[0];
+            if (!file) return;
+            const mode = dom.backupImportMode.value === 'replace' ? 'replace' : 'merge';
+            const reader = new FileReader();
+            reader.onload = () => {
+                importBackupJsonText(reader.result, mode);
+                dom.backupFileInput.value = '';
+            };
+            reader.onerror = () => {
+                showToast('Não foi possível ler o arquivo selecionado.', true);
+                dom.backupFileInput.value = '';
+            };
+            reader.readAsText(file, 'utf-8');
         });
 
         // Expand Table Modal
@@ -5580,6 +6913,7 @@
         };
 
         dom.btnClearAll.addEventListener('click', createNewProposal);
+        dom.btnHeaderDuplicate.addEventListener('click', () => duplicateProposalById(activeProposalId));
         dom.btnHeaderNew.addEventListener('click', createNewProposal);
         dom.btnSidebarAddProposal.addEventListener('click', createNewProposal);
         dom.btnCancelConfirm.addEventListener('click', closeConfirmModal);
@@ -5615,6 +6949,9 @@
         document.addEventListener('keydown', (event) => {
             if (event.key === 'Escape') {
                 if (dom.confirmModalBackdrop.classList.contains('show')) closeConfirmModal();
+                else if (dom.profileModalBackdrop.classList.contains('show')) closeProfileModal();
+                else if (dom.backupModalBackdrop.classList.contains('show')) closeBackupModal();
+                else if (dom.savedItemsModalBackdrop.classList.contains('show')) closeSavedItemsModal();
                 else if (isListExpanded) toggleExpandModal();
                 else if (dom.appSidebar.classList.contains('mobile-open')) closeMobileSidebar();
             }
@@ -5676,6 +7013,9 @@
         if (localStorage.getItem('orcamentosSidebarCollapsed') === '1' && !isMobileViewport()) {
             dom.appShell.classList.add('sidebar-collapsed');
         }
+        loadProfileFromStorage();
+        loadSavedItemsFromStorage();
+        updateSavedItemsBadge();
         loadProposalsFromStorage();
         syncInputsFromProposal();
         updateBuilderPreview();
